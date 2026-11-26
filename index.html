@@ -4,900 +4,666 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sarthak Chaudhary | Computer Science Student &amp; Developer</title>
-  <meta name="description" content="Personal portfolio of Sarthak Chaudhary — First-year B.Tech CSE (AI/ML) student at Newton School of Technology, backend developer, competitive programmer, and prompt engineer.">
-  <meta name="keywords" content="Sarthak Chaudhary, Computer Science, Backend Developer, Competitive Programming, Codeforces, Newton School of Technology, C++, Python, Web Development, Portfolio">
+  <meta name="description" content="Portfolio of Sarthak Chaudhary — First-year B.Tech CSE (AI/ML) student at Newton School of Technology. Backend engineering, competitive programming, and systems design.">
   <meta name="author" content="Sarthak Chaudhary">
 
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sarthak Chaudhary | Computer Science Student &amp; Developer">
-  <meta property="og:description" content="B.Tech CSE (AI/ML) Student at Newton School of Technology | Backend Developer | Competitive Programmer">
+  <meta property="og:title" content="Sarthak Chaudhary | Portfolio">
+  <meta property="og:description" content="Building Ideas Into Technology — Computer Science Student, Backend Developer, and Competitive Programmer.">
   <meta property="og:image" content="assets/images/profile_photo.png">
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Space Grotesk (Editorial Headings), Inter (Body & Micro-copy), JetBrains Mono (Technical/Stats) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="intro-active">
 
   <!-- ====================================================================
-       1. NAVIGATION BAR (Sticky, Accessible, Responsive)
+       0. CINEMATIC 3D OPENING SEQUENCE
        ==================================================================== -->
-  <header class="navbar-wrapper" id="main-header">
-    <div class="nav-container">
-      <a href="#hero" class="brand-link" aria-label="Sarthak Chaudhary Portfolio Home">
+  <div id="cinematic-intro-overlay" class="cinematic-intro-overlay" aria-label="Cinematic Opening Sequence" role="dialog" aria-modal="true">
+    <!-- WebGL Three.js Canvas -->
+    <canvas id="intro-canvas" class="intro-canvas"></canvas>
+
+    <!-- Cinematic Lighting & Vignette Overlays -->
+    <div class="intro-vignette-layer" aria-hidden="true"></div>
+    <div class="intro-ambient-glow" aria-hidden="true"></div>
+
+    <!-- Skip Intro Control -->
+    <div class="intro-controls-layer">
+      <button id="skip-intro-btn" class="btn-skip-intro" type="button" aria-label="Skip introductory sequence">
+        <span class="skip-label">Skip Intro</span>
+        <span class="skip-key">ESC</span>
+      </button>
+    </div>
+
+    <!-- Status & Timeline Cue -->
+    <div class="intro-timeline-bar" id="intro-timeline-bar">
+      <span class="intro-timeline-caption" id="intro-timeline-caption">THE 3×3×3 MECHANICAL CUBE</span>
+      <div class="intro-progress-track">
+        <div class="intro-progress-fill" id="intro-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       1. NAVIGATION BAR (Architectural Minimalist)
+       ==================================================================== -->
+  <header class="site-header" id="main-nav">
+    <div class="nav-wrapper">
+      
+      <a href="#hero" class="brand-monogram" aria-label="Sarthak Chaudhary — Home">
+        <span class="mono-symbol">SC</span>
         <span class="brand-name">Sarthak Chaudhary</span>
-        <span class="brand-badge">B.Tech CSE</span>
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="nav-menu" id="primary-navigation" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#education" class="nav-link">Education</a></li>
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#competitive-programming" class="nav-link">CP &amp; Stats</a></li>
-          <li><a href="#achievements-goals" class="nav-link">Milestones</a></li>
-          <li><a href="#leadership" class="nav-link">Leadership</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
+      <nav class="nav-links-menu" id="primary-navigation" aria-label="Main Navigation">
+        <ul class="nav-items-list">
+          <li><a href="#hero" class="nav-item-link active">Home</a></li>
+          <li><a href="#about" class="nav-item-link">About</a></li>
+          <li><a href="#skills" class="nav-item-link">Skills</a></li>
+          <li><a href="#projects" class="nav-item-link">Projects</a></li>
+          <li><a href="#competitive-programming" class="nav-item-link">Competitive Programming</a></li>
+          <li><a href="#leadership" class="nav-item-link">Leadership</a></li>
+          <li><a href="#contact" class="nav-item-link">Contact</a></li>
         </ul>
       </nav>
 
-      <!-- Desktop Contact CTA & Mobile Hamburger -->
-      <div class="nav-actions">
-        <a href="#contact" class="btn btn-outline-nav">Get in Touch</a>
-        <button type="button" class="mobile-toggle-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
+      <!-- Desktop Contact CTA & Mobile Toggle -->
+      <div class="nav-side-cta">
+        <a href="#contact" class="btn btn-outline-nav">
+          <span>Get in Touch</span>
+        </a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle-btn" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation">
+          <span class="toggle-line"></span>
+          <span class="toggle-line"></span>
         </button>
       </div>
+
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <ul class="mobile-nav-list">
-        <li><a href="#about" class="mobile-nav-link">About Me</a></li>
-        <li><a href="#education" class="mobile-nav-link">Education</a></li>
+        <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link">About &amp; Education</a></li>
         <li><a href="#skills" class="mobile-nav-link">Technical Skills</a></li>
         <li><a href="#projects" class="mobile-nav-link">Featured Projects</a></li>
         <li><a href="#competitive-programming" class="mobile-nav-link">Competitive Programming</a></li>
-        <li><a href="#achievements-goals" class="mobile-nav-link">Achievements &amp; Goals</a></li>
         <li><a href="#leadership" class="mobile-nav-link">Leadership &amp; Community</a></li>
         <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
       </ul>
-      <div class="mobile-drawer-footer">
-        <a href="#contact" class="btn btn-primary btn-block">Contact Sarthak</a>
-      </div>
     </div>
   </header>
 
   <main id="main-content">
 
     <!-- ====================================================================
-         2. HERO SECTION (Two-Column Layout)
+         2. HERO SECTION — NATURAL WOOD × FUTURISTIC METAL
          ==================================================================== -->
     <section class="hero-section" id="hero">
       <div class="container hero-grid">
         
-        <!-- Left Column: Introduction & Call to Action -->
-        <div class="hero-content">
-          <div class="status-indicator">
-            <span class="status-dot"></span>
-            <span class="status-text">First-Year CSE Student &bull; Newton School of Technology</span>
+        <!-- Left Column: Editorial Information & Narrative -->
+        <div class="hero-info-column">
+          
+          <div class="hero-eyebrow">
+            <span class="wood-dot"></span>
+            <span class="eyebrow-text">Newton School of Technology &bull; B.Tech CSE (AI/ML)</span>
           </div>
 
           <h1 class="hero-name">Sarthak Chaudhary</h1>
           
-          <p class="hero-headline">
-            Computer Science Student <span class="sep">|</span> Backend Developer <span class="sep">|</span> Competitive Programmer <span class="sep">|</span> Prompt Engineer
+          <div class="hero-headline">
+            Building Ideas Into <span class="wood-highlight">Technology.</span>
+          </div>
+
+          <p class="hero-subheadline">
+            Computer Science Student <span class="divider">|</span> Backend Developer <span class="divider">|</span> Competitive Programmer <span class="divider">|</span> Prompt Engineer
           </p>
 
-          <p class="hero-bio">
-            I am a Computer Science and Engineering student interested in software development, backend engineering, artificial intelligence, and problem solving. I enjoy building projects, exploring new technologies, and continuously improving my engineering skills.
+          <p class="hero-narrative">
+            Exploring software engineering, backend systems, artificial intelligence, and creative technology through practical projects, algorithmic rigor, and continuous learning.
           </p>
 
-          <div class="hero-cta-group">
-            <a href="#projects" class="btn btn-primary">
-              <span>View My Projects</span>
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+          <div class="hero-actions-row">
+            <a href="#projects" class="btn btn-wood-primary">
+              <span>View Case Studies</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
               </svg>
             </a>
-            <a href="#contact" class="btn btn-secondary">
+
+            <a href="#contact" class="btn btn-metal-secondary">
               <span>Contact Me</span>
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-              </svg>
             </a>
           </div>
 
-          <!-- Social Profiles Row -->
-          <div class="hero-socials">
-            <span class="social-label">Profiles:</span>
-            
-            <!-- GitHub -->
-            <a href="https://github.com/Sarthak1179" target="_blank" rel="noopener noreferrer" class="social-pill" title="GitHub Profile">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              <span>GitHub</span>
-            </a>
-
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/sarthak-chaudhary-8185a4423/" target="_blank" rel="noopener noreferrer" class="social-pill" title="LinkedIn Profile">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-
-            <!-- Codeforces -->
-            <a href="https://codeforces.com/profile/chaudharysarthak1179" target="_blank" rel="noopener noreferrer" class="social-pill" title="Codeforces Profile">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M4.5 7.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-3 0V9a1.5 1.5 0 0 1 1.5-1.5zm7.5-4.5a1.5 1.5 0 0 1 1.5 1.5v13.5a1.5 1.5 0 0 1-3 0V4.5A1.5 1.5 0 0 1 12 3zm7.5 9a1.5 1.5 0 0 1 1.5 1.5v4.5a1.5 1.5 0 0 1-3 0V13.5a1.5 1.5 0 0 1 1.5-1.5z"/>
-              </svg>
-              <span>Codeforces</span>
-            </a>
+          <!-- Minimal Profile Links -->
+          <div class="hero-social-row">
+            <span class="social-prefix">Profiles:</span>
+            <a href="https://github.com/Sarthak1179" target="_blank" rel="noopener noreferrer" class="social-text-link">GitHub</a>
+            <span class="social-bullet">&bull;</span>
+            <a href="https://www.linkedin.com/in/sarthak-chaudhary-8185a4423/" target="_blank" rel="noopener noreferrer" class="social-text-link">LinkedIn</a>
+            <span class="social-bullet">&bull;</span>
+            <a href="https://codeforces.com/profile/chaudharysarthak1179" target="_blank" rel="noopener noreferrer" class="social-text-link">Codeforces</a>
           </div>
+
         </div>
 
-        <!-- Right Column: Actual Photograph (profile_photo.png) -->
-        <div class="hero-media">
-          <div class="photo-frame-wrapper">
-            <div class="photo-frame">
+        <!-- Right Column: Signature 3D Wood × Metal Sculpture & Editorial Portrait -->
+        <div class="hero-visual-column">
+          
+          <!-- Signature Three.js 3D Sculptural Canvas (Natural Walnut & Brushed Titanium) -->
+          <div class="sculpture-viewport-frame" id="sculpture-viewport" title="Natural Wood &amp; Titanium Kinetic Sculpture">
+            <canvas id="hero-sculpture-canvas"></canvas>
+            <div class="sculpture-caption">
+              <span class="caption-wood-label">3D SCULPTURE</span>
+              <span class="caption-metal-spec">Walnut Wood &times; Brushed Titanium</span>
+            </div>
+          </div>
+
+          <!-- Editorial Profile Photograph Container -->
+          <div class="editorial-portrait-card">
+            <div class="portrait-wood-accent"></div>
+            <div class="portrait-photo-box">
               <img 
                 src="assets/images/profile_photo.png" 
-                alt="Portrait photograph of Sarthak Chaudhary" 
-                class="profile-image"
+                alt="Photograph of Sarthak Chaudhary" 
+                class="portrait-real-photo"
                 loading="eager"
-                width="480"
-                height="560"
+                width="400"
+                height="480"
               >
             </div>
-            <div class="photo-backdrop-card">
-              <div class="backdrop-info">
-                <span class="backdrop-name">Sarthak Chaudhary</span>
-                <span class="backdrop-location">Newton School of Technology &bull; Pune</span>
-              </div>
+            <div class="portrait-meta-strip">
+              <span class="meta-name">Sarthak Chaudhary</span>
+              <span class="meta-detail">Pune, Maharashtra, India</span>
             </div>
           </div>
+
         </div>
 
       </div>
     </section>
 
     <!-- ====================================================================
-         3. ABOUT ME SECTION
+         3. ABOUT & EDUCATION SECTION
          ==================================================================== -->
-    <section class="section" id="about">
+    <section class="content-section" id="about">
       <div class="container">
         
-        <div class="section-header">
-          <span class="section-eyebrow">About Me</span>
-          <h2 class="section-title">Engineering Fundamentals &amp; Problem Solving</h2>
-          <div class="section-divider"></div>
+        <div class="editorial-section-header">
+          <span class="section-kicker">01 / BACKGROUND</span>
+          <h2 class="section-title">Engineering Fundamentals &amp; Direction</h2>
+          <div class="wood-underline"></div>
         </div>
 
-        <div class="about-grid">
-          <div class="about-narrative-card">
-            <p class="about-text-lead">
-              I am a first-year student pursuing a <strong>Bachelor of Technology (B.Tech) in Computer Science and Engineering with a specialization in AI and Machine Learning</strong> at Newton School of Technology in Pune, Maharashtra.
-            </p>
-            <p class="about-text">
-              My core interests lie in backend software development, competitive programming, and artificial intelligence. I enjoy building practical projects, understanding how robust backend services operate, and continuously challenging myself with algorithmic problem solving.
-            </p>
-            <p class="about-text">
-              Right now, I am dedicated to strengthening my programming fundamentals, mastering efficient data structures, practicing algorithms on Codeforces, and expanding my practical backend development skills through hands-on projects.
-            </p>
-
-            <div class="about-strengths-row">
-              <div class="strength-item">
-                <div class="strength-icon-wrap">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="strength-icon" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="strength-title">Backend Engineering</h3>
-                  <p class="strength-desc">Focusing on server logic, APIs, and data structure organization.</p>
-                </div>
-              </div>
-
-              <div class="strength-item">
-                <div class="strength-icon-wrap">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="strength-icon" aria-hidden="true">
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="strength-title">Competitive Programming</h3>
-                  <p class="strength-desc">Practicing algorithmic problem solving and contest performance.</p>
-                </div>
-              </div>
-
-              <div class="strength-item">
-                <div class="strength-icon-wrap">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="strength-icon" aria-hidden="true">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="strength-title">Hands-on Building</h3>
-                  <p class="strength-desc">Developing custom engines, productivity tools, and software solutions.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         4. EDUCATION SECTION
-         ==================================================================== -->
-    <section class="section section-alt" id="education">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-eyebrow">Academic Background</span>
-          <h2 class="section-title">Education</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="education-card-container">
-          <div class="education-card">
-            <div class="edu-card-header">
-              <div class="edu-logo-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="edu-badge-icon" aria-hidden="true">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-              </div>
-              <div class="edu-header-titles">
-                <h3 class="institution-name">Newton School of Technology</h3>
-                <span class="degree-title">Bachelor of Technology (B.Tech)</span>
-              </div>
-              <div class="edu-status-pill">
-                <span>First Year</span>
-              </div>
-            </div>
-
-            <div class="edu-card-body">
-              <div class="edu-detail-row">
-                <span class="edu-detail-label">Specialization:</span>
-                <span class="edu-detail-val highlight">Computer Science and Engineering with AI/ML</span>
-              </div>
-              <div class="edu-detail-row">
-                <span class="edu-detail-label">Current Academic Level:</span>
-                <span class="edu-detail-val">First Year Undergraduate</span>
-              </div>
-              <div class="edu-detail-row">
-                <span class="edu-detail-label">Campus Location:</span>
-                <span class="edu-detail-val location-val">
-                  <svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  Pune, Maharashtra, India
-                </span>
-              </div>
-            </div>
-
-            <div class="edu-card-footer">
-              <span class="edu-note">Focused on data structures, algorithmic programming, computer science principles, and backend application development.</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         5. TECHNICAL SKILLS SECTION
-         ==================================================================== -->
-    <section class="section" id="skills">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-eyebrow">Skills &amp; Capabilities</span>
-          <h2 class="section-title">Technical Skills</h2>
-          <p class="section-subtitle">A verified overview of programming languages, tools, and areas of engineering focus.</p>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="skills-categories-grid">
+        <div class="about-editorial-grid">
           
-          <!-- Category 1: Programming Languages -->
-          <div class="skill-category-card">
-            <div class="category-header">
-              <div class="cat-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cat-icon" aria-hidden="true">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <h3 class="category-title">Programming Languages</h3>
-            </div>
-            <div class="skills-pills-list">
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">C</span>
-              <span class="skill-pill">C++</span>
-              <span class="skill-pill">JavaScript</span>
-            </div>
-          </div>
-
-          <!-- Category 2: Web Development -->
-          <div class="skill-category-card">
-            <div class="category-header">
-              <div class="cat-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cat-icon" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-              </div>
-              <h3 class="category-title">Web Development</h3>
-            </div>
-            <div class="skills-pills-list">
-              <span class="skill-pill">HTML5</span>
-              <span class="skill-pill">CSS3</span>
-              <span class="skill-pill">JavaScript</span>
-              <span class="skill-pill">REST APIs</span>
-            </div>
-          </div>
-
-          <!-- Category 3: Development Tools -->
-          <div class="skill-category-card">
-            <div class="category-header">
-              <div class="cat-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cat-icon" aria-hidden="true">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-                </svg>
-              </div>
-              <h3 class="category-title">Development Tools</h3>
-            </div>
-            <div class="skills-pills-list">
-              <span class="skill-pill">Git</span>
-              <span class="skill-pill">GitHub</span>
-              <span class="skill-pill">Linux / CLI</span>
-              <span class="skill-pill">VS Code</span>
-            </div>
-          </div>
-
-          <!-- Category 4: Core Skills -->
-          <div class="skill-category-card">
-            <div class="category-header">
-              <div class="cat-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cat-icon" aria-hidden="true">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-              </div>
-              <h3 class="category-title">Core Skills</h3>
-            </div>
-            <div class="skills-pills-list">
-              <span class="skill-pill">Problem Solving</span>
-              <span class="skill-pill">Competitive Programming</span>
-              <span class="skill-pill">Data Structures</span>
-              <span class="skill-pill">Prompt Engineering</span>
-            </div>
-          </div>
-
-          <!-- Category 5: Currently Learning -->
-          <div class="skill-category-card highlight-card">
-            <div class="category-header">
-              <div class="cat-icon-wrap learning-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cat-icon" aria-hidden="true">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3 class="category-title">Currently Learning</h3>
-                <span class="cat-subtitle">Active Growth Areas</span>
-              </div>
-            </div>
-            <div class="skills-pills-list">
-              <span class="skill-pill learning-pill">Backend Development</span>
-              <span class="skill-pill learning-pill">Artificial Intelligence</span>
-              <span class="skill-pill learning-pill">Machine Learning</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Dedicated Prompt Engineering Highlight -->
-        <div class="prompt-engineering-banner">
-          <div class="prompt-banner-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-          </div>
-          <div class="prompt-banner-content">
-            <h4 class="prompt-banner-title">Prompt Engineering</h4>
-            <p class="prompt-banner-desc">
-              Interested in designing, structuring, and refining prompts to improve interactions with AI tools and achieve more useful, consistent outputs.
+          <!-- Narrative Column -->
+          <div class="narrative-column">
+            <p class="lead-paragraph">
+              I am a first-year undergraduate pursuing a <strong>Bachelor of Technology (B.Tech) in Computer Science and Engineering with an AI and Machine Learning specialization</strong> at Newton School of Technology in Pune, Maharashtra.
             </p>
-          </div>
-        </div>
+            <p class="body-paragraph">
+              My core interests center on backend software architecture, algorithmic problem solving, and intelligent computing. I enjoy building practical software, understanding scalable server components, and approaching software engineering with clean craftsmanship and structural discipline.
+            </p>
+            <p class="body-paragraph">
+              Right now, I am dedicated to mastering foundational data structures, practicing competitive programming on Codeforces, studying distributed backend designs, and developing real projects from low-level systems up to web architectures.
+            </p>
 
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         6. FEATURED PROJECTS SECTION
-         ==================================================================== -->
-    <section class="section section-alt" id="projects">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-eyebrow">Portfolio Work</span>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Real-world applications, collaborative software, and ongoing technical development.</p>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="projects-grid">
-          
-          <!-- PROJECT 1: PROJECT NEXUS -->
-          <article class="project-card">
-            <div class="project-media-container">
-              <img 
-                src="assets/images/project-nexus.jpg" 
-                alt="PROJECT NEXUS - Custom Game Engine Architecture" 
-                class="project-card-image"
-                loading="lazy"
-              >
-              <div class="project-status-tag tag-dev">In Development</div>
-            </div>
-            
-            <div class="project-card-content">
-              <div class="project-category-row">
-                <span class="project-category">Game Development / Custom Game Engine</span>
-                <span class="project-role-badge">Solo Developer</span>
+            <div class="engineering-pillars">
+              <div class="pillar-card">
+                <div class="pillar-wood-bar"></div>
+                <h3 class="pillar-title">Backend Architecture</h3>
+                <p class="pillar-desc">Designing robust API contracts, data pipelines, and structured server logic.</p>
               </div>
 
-              <h3 class="project-name">PROJECT NEXUS</h3>
-
-              <p class="project-description">
-                PROJECT NEXUS is an ambitious futuristic open-world game development project. I am building a custom game engine and developing its foundational systems while exploring rendering, camera controls, scene management, and interactive environments.
-              </p>
-
-              <div class="project-meta-box">
-                <span class="meta-label">Confirmed Tech Stack:</span>
-                <div class="tech-stack-tags">
-                  <span class="tech-tag">C++20</span>
-                  <span class="tech-tag">SDL3</span>
-                  <span class="tech-tag">OpenGL</span>
-                  <span class="tech-tag">GLM</span>
-                  <span class="tech-tag">CMake</span>
-                  <span class="tech-tag">Dear ImGui</span>
-                </div>
+              <div class="pillar-card">
+                <div class="pillar-wood-bar"></div>
+                <h3 class="pillar-title">Algorithmic Problem Solving</h3>
+                <p class="pillar-desc">Practicing on Codeforces, optimizing time-space complexity, and contest performance.</p>
               </div>
 
-              <div class="project-card-footer">
-                <span class="project-note-text">Personal game engine project focusing on low-level graphics pipeline and scene control.</span>
+              <div class="pillar-card">
+                <div class="pillar-wood-bar"></div>
+                <h3 class="pillar-title">Hands-on Engineering</h3>
+                <p class="pillar-desc">Developing custom engines, productivity systems, and intelligent solutions.</p>
               </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 2: LifeOS -->
-          <article class="project-card">
-            <div class="project-media-container project-placeholder-media lifeos-media">
-              <div class="project-visual-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="project-svg-icon" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-                <span class="visual-badge-text">LifeOS Platform</span>
-              </div>
-              <div class="project-status-tag tag-live">Live Web Platform</div>
-            </div>
-            
-            <div class="project-card-content">
-              <div class="project-category-row">
-                <span class="project-category">Personal Productivity &amp; Systems</span>
-                <span class="project-role-badge">Project Manager &amp; Frontend</span>
-              </div>
-
-              <h3 class="project-name">LifeOS</h3>
-
-              <p class="project-description">
-                LifeOS is a unified personal life-management platform designed to help users organize tasks, goals, habits, projects, and everyday activities through one interface.
-              </p>
-
-              <div class="project-meta-box">
-                <span class="meta-label">Key Responsibilities &amp; Contributions:</span>
-                <ul class="contributions-list">
-                  <li>Project management and team roadmap coordination.</li>
-                  <li>Frontend interface development.</li>
-                  <li>Data structure implementation for task and habit tracking.</li>
-                  <li>Enhancing user interaction and overall system flow.</li>
-                </ul>
-              </div>
-
-              <div class="project-card-footer">
-                <a href="https://lifeos-by-xoders.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-project">
-                  <span>Visit Live Platform</span>
-                  <svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 3: Tilth AI -->
-          <article class="project-card">
-            <div class="project-media-container project-placeholder-media tilth-media">
-              <div class="project-visual-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="project-svg-icon" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-                <span class="visual-badge-text">Tilth AI</span>
-              </div>
-              <div class="project-status-tag tag-proto">Technical Prototype</div>
-            </div>
-            
-            <div class="project-card-content">
-              <div class="project-category-row">
-                <span class="project-category">AgriTech &amp; AI Assistance</span>
-                <span class="project-role-badge">Backend Developer</span>
-              </div>
-
-              <h3 class="project-name">Tilth AI</h3>
-
-              <p class="project-description">
-                Tilth AI is an agricultural assistance project designed to support farmers and kitchen gardeners with crop disease information, fertilizer guidance, and suggested solutions.
-              </p>
-
-              <div class="project-meta-box">
-                <span class="meta-label">Key Responsibilities &amp; Contributions:</span>
-                <ul class="contributions-list">
-                  <li>Backend development for recommendation pipelines.</li>
-                  <li>Contributed to the core technical implementation and query logic.</li>
-                </ul>
-              </div>
-
-              <div class="project-card-footer">
-                <span class="project-note-text">Ongoing implementation targeting accessible agriculture guidance.</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 4: Robo Bird Cam -->
-          <article class="project-card">
-            <div class="project-media-container project-placeholder-media robobird-media">
-              <div class="project-visual-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="project-svg-icon" aria-hidden="true">
-                  <circle cx="12" cy="12" r="3"></circle>
-                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-                <span class="visual-badge-text">Robo Bird Cam</span>
-              </div>
-              <div class="project-status-tag tag-research">Research &amp; Prototype</div>
-            </div>
-            
-            <div class="project-card-content">
-              <div class="project-category-row">
-                <span class="project-category">Research &amp; Innovation</span>
-                <span class="project-role-badge">Idea Manager</span>
-              </div>
-
-              <h3 class="project-name">Robo Bird Cam</h3>
-
-              <p class="project-description">
-                Robo Bird Cam is a team project exploring a bird-inspired camera concept intended to monitor urban environments and support emergency response and public safety.
-              </p>
-
-              <div class="project-meta-box">
-                <span class="meta-label">Contributions &amp; Ethical Framework:</span>
-                <ul class="contributions-list">
-                  <li>Idea development and conceptual architecture.</li>
-                  <li>Research planning and structural documentation.</li>
-                  <li>Emphasis on responsible monitoring, privacy preservation, and ethical deployment.</li>
-                </ul>
-              </div>
-
-              <div class="project-card-footer">
-                <span class="project-note-text">Research completed; prototype development currently in progress.</span>
-              </div>
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         7. COMPETITIVE PROGRAMMING SECTION
-         ==================================================================== -->
-    <section class="section" id="competitive-programming">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-eyebrow">Algorithmic Problem Solving</span>
-          <h2 class="section-title">Competitive Programming</h2>
-          <p class="section-subtitle">Consistent problem-solving practice and contest participation on Codeforces.</p>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="cp-dashboard-card">
-          <div class="cp-profile-header">
-            <div class="cp-platform-info">
-              <div class="cp-logo-pill">
-                <svg viewBox="0 0 24 24" fill="currentColor" class="cp-logo-svg" aria-hidden="true">
-                  <path d="M4.5 7.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-3 0V9a1.5 1.5 0 0 1 1.5-1.5zm7.5-4.5a1.5 1.5 0 0 1 1.5 1.5v13.5a1.5 1.5 0 0 1-3 0V4.5A1.5 1.5 0 0 1 12 3zm7.5 9a1.5 1.5 0 0 1 1.5 1.5v4.5a1.5 1.5 0 0 1-3 0V13.5a1.5 1.5 0 0 1 1.5-1.5z"/>
-                </svg>
-                <span>Codeforces</span>
-              </div>
-              <div class="cp-handle-info">
-                <span class="handle-label">Profile Handle:</span>
-                <a href="https://codeforces.com/profile/chaudharysarthak1179" target="_blank" rel="noopener noreferrer" class="handle-link">
-                  chaudharysarthak1179
-                  <svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-            <a href="https://codeforces.com/profile/chaudharysarthak1179" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-cp">
-              <span>View Codeforces Profile</span>
-              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- Verified Statistics Grid -->
-          <div class="cp-stats-grid">
-            
-            <div class="cp-stat-box">
-              <span class="stat-number">150+</span>
-              <span class="stat-title">Problems Solved</span>
-              <span class="stat-desc">Self-reported across practice and contests</span>
-            </div>
-
-            <div class="cp-stat-box">
-              <span class="stat-number">ICPC</span>
-              <span class="stat-title">Regional Participation</span>
-              <span class="stat-desc">Represented as part of a 3-member team</span>
-            </div>
-
-            <div class="cp-stat-box">
-              <span class="stat-number">2</span>
-              <span class="stat-title">Problems Solved</span>
-              <span class="stat-desc">In timed ICPC regional contest environment</span>
-            </div>
-
-            <div class="cp-stat-box">
-              <span class="stat-number">~1000</span>
-              <span class="stat-title">Current Practice Level</span>
-              <span class="stat-desc">Actively solving 1000-level algorithm problems</span>
-            </div>
-
-          </div>
-
-          <div class="cp-card-note">
-            <svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <span>All statistics reflect verified participation and self-reported practice milestones. No fabricated contest rankings, ratings, or streaks.</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         8. ACHIEVEMENTS AND GOALS SECTION
-         ==================================================================== -->
-    <section class="section section-alt" id="achievements-goals">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-eyebrow">Milestones &amp; Roadmap</span>
-          <h2 class="section-title">Achievements &amp; Goals</h2>
-          <p class="section-subtitle">Distinguishing completed competitive milestones from current active targets.</p>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="dual-columns-grid">
-          
-          <!-- Column 1: Completed Achievements -->
-          <div class="column-card achievements-card">
-            <div class="col-card-header">
-              <div class="col-icon-wrap trophy-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="col-icon" aria-hidden="true">
-                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-                  <path d="M4 22h16"></path>
-                  <path d="M10 14.66V17c0 .55-.45 1-1 1H8v4h8v-4h-1c-.55 0-1-.45-1-1v-2.34"></path>
-                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3 class="col-card-title">Completed Achievements</h3>
-                <span class="col-card-subtitle">Verified Milestones</span>
-              </div>
-            </div>
-
-            <ul class="milestones-list">
-              <li class="milestone-item">
-                <div class="milestone-bullet"></div>
-                <div class="milestone-content">
-                  <h4 class="milestone-heading">ICPC Regional Competition Participation</h4>
-                  <p class="milestone-text">
-                    Competed in an ICPC regional competition as part of a three-member collegiate team, successfully solving 2 algorithmic problems under official contest rules.
-                  </p>
-                  <span class="milestone-badge">Verified Event</span>
-                </div>
-              </li>
-
-              <li class="milestone-item">
-                <div class="milestone-bullet"></div>
-                <div class="milestone-content">
-                  <h4 class="milestone-heading">150+ Codeforces Problems Solved</h4>
-                  <p class="milestone-text">
-                    Maintained disciplined algorithmic problem solving, tackling implementation, binary search, greed, and data structure challenges.
-                  </p>
-                  <span class="milestone-badge">Practice Milestone</span>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Column 2: Current Goals (Active Target) -->
-          <div class="column-card goals-card">
-            <div class="col-card-header">
-              <div class="col-icon-wrap target-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="col-icon" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <circle cx="12" cy="12" r="6"></circle>
-                  <circle cx="12" cy="12" r="2"></circle>
-                </svg>
-              </div>
-              <div>
-                <h3 class="col-card-title">Current Goals</h3>
-                <span class="col-card-subtitle">Active Roadmap</span>
-              </div>
-            </div>
-
-            <div class="active-goal-box">
-              <div class="goal-header-row">
-                <span class="goal-tag">Target: End of Semester 2</span>
-                <span class="goal-status">Active In-Progress Goal</span>
-              </div>
-
-              <div class="goal-target-highlight">
-                <span class="goal-number">1300</span>
-                <span class="goal-label">Codeforces Rating Target</span>
-              </div>
-
-              <blockquote class="goal-quote">
-                &ldquo;My goal is to achieve a 1300 Codeforces rating by the completion of my second semester.&rdquo;
-              </blockquote>
-
-              <p class="goal-explanation">
-                Working systematically through daily problem sets, contest analysis, and concept mastery across foundational graph algorithms, dynamic programming fundamentals, and modular arithmetic.
-              </p>
             </div>
           </div>
 
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         9. LEADERSHIP & COMMUNITY SECTION
-         ==================================================================== -->
-    <section class="section" id="leadership">
-      <div class="container">
-        
-        <div class="section-header">
-          <span class="section-eyebrow">Campus &amp; Community</span>
-          <h2 class="section-title">Leadership &amp; Community</h2>
-          <p class="section-subtitle">Student organizations, community involvement, and collaborative initiatives.</p>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="leadership-grid">
-          
-          <!-- Club 1: Algonuts Club -->
-          <div class="leadership-card">
-            <div class="lead-header">
-              <div class="lead-icon-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lead-icon" aria-hidden="true">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <div class="lead-title-area">
-                <h3 class="club-name">Algonuts Club</h3>
-                <span class="club-role-pill">Club Member</span>
-              </div>
-            </div>
-
-            <div class="lead-body">
-              <p class="lead-description">
-                Active member of Algonuts Club, participating in competitive programming discussions, code reviews, and algorithmic workshop sessions.
-              </p>
+          <!-- Education Card Column -->
+          <div class="education-column">
+            <div class="editorial-card education-card" id="education">
+              <div class="card-wood-stripe"></div>
               
-              <div class="lead-aspiration-box">
-                <span class="aspiration-label">Future Aspiration:</span>
-                <p class="aspiration-text">
-                  Actively learning and contributing with the aspiration to take on greater responsibility and become <strong>Club Head</strong> in the future.
+              <div class="card-kicker-row">
+                <span class="card-kicker">ACADEMIC BACKGROUND</span>
+                <span class="card-status-badge">First Year</span>
+              </div>
+
+              <h3 class="institution-title">Newton School of Technology</h3>
+              <div class="degree-line">Bachelor of Technology (B.Tech)</div>
+              <div class="branch-line">Computer Science and Engineering with AI/ML</div>
+
+              <div class="geo-location-row">
+                <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Pune, Maharashtra, India</span>
+              </div>
+
+              <div class="edu-divider"></div>
+
+              <div class="academic-focus-note">
+                <span class="note-label">Curriculum &amp; Engineering Focus:</span>
+                <p class="note-text">
+                  Rigorous focus on core programming principles, object-oriented design, discrete mathematics, algorithmic problem solving, and modern software engineering practices.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Club 2: Setu Club -->
-          <div class="leadership-card featured-lead-card">
-            <div class="lead-header">
-              <div class="lead-icon-box lead-featured-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="lead-icon" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. TECHNICAL SKILLS SECTION
+         ==================================================================== -->
+    <section class="content-section section-contrast" id="skills">
+      <div class="container">
+        
+        <div class="editorial-section-header">
+          <span class="section-kicker">02 / CAPABILITIES</span>
+          <h2 class="section-title">Technical Skills &amp; Focus Areas</h2>
+          <p class="section-subtitle">Verified programming languages, development tools, and engineering disciplines.</p>
+          <div class="wood-underline"></div>
+        </div>
+
+        <div class="skills-editorial-grid">
+          
+          <!-- Group 1: Programming Languages -->
+          <div class="skill-group-card">
+            <div class="group-header">
+              <span class="group-index">01</span>
+              <h3 class="group-title">Programming Languages</h3>
+            </div>
+            <div class="group-tags">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">C</span>
+              <span class="tech-pill">C++</span>
+              <span class="tech-pill">JavaScript</span>
+            </div>
+          </div>
+
+          <!-- Group 2: Web Development -->
+          <div class="skill-group-card">
+            <div class="group-header">
+              <span class="group-index">02</span>
+              <h3 class="group-title">Web Development</h3>
+            </div>
+            <div class="group-tags">
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">REST APIs</span>
+            </div>
+          </div>
+
+          <!-- Group 3: Development Tools -->
+          <div class="skill-group-card">
+            <div class="group-header">
+              <span class="group-index">03</span>
+              <h3 class="group-title">Development Tools</h3>
+            </div>
+            <div class="group-tags">
+              <span class="tech-pill">Git</span>
+              <span class="tech-pill">GitHub</span>
+              <span class="tech-pill">Linux / CLI</span>
+              <span class="tech-pill">VS Code</span>
+            </div>
+          </div>
+
+          <!-- Group 4: Core Skills -->
+          <div class="skill-group-card">
+            <div class="group-header">
+              <span class="group-index">04</span>
+              <h3 class="group-title">Core Skills</h3>
+            </div>
+            <div class="group-tags">
+              <span class="tech-pill">Problem Solving</span>
+              <span class="tech-pill">Data Structures</span>
+              <span class="tech-pill">Competitive Programming</span>
+              <span class="tech-pill">Prompt Engineering</span>
+            </div>
+          </div>
+
+          <!-- Group 5: Currently Learning -->
+          <div class="skill-group-card group-learning">
+            <div class="group-header">
+              <span class="group-index">05</span>
+              <div>
+                <h3 class="group-title">Currently Learning</h3>
+                <span class="learning-kicker">Active Study Areas</span>
               </div>
-              <div class="lead-title-area">
-                <h3 class="club-name">Setu Club</h3>
-                <span class="club-role-pill role-officer">Event Manager</span>
+            </div>
+            <div class="group-tags">
+              <span class="tech-pill pill-warm">Backend Development</span>
+              <span class="tech-pill pill-warm">Artificial Intelligence</span>
+              <span class="tech-pill pill-warm">Machine Learning</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Prompt Engineering Editorial Feature -->
+        <div class="prompt-engineering-feature">
+          <div class="prompt-wood-accent"></div>
+          <div class="prompt-feature-content">
+            <div class="prompt-kicker">PRACTICAL AI WORKFLOWS</div>
+            <h3 class="prompt-title">Prompt Engineering</h3>
+            <p class="prompt-desc">
+              Interested in designing, structuring, and refining prompts to improve interactions with AI tools and achieve more useful, consistent outputs across software development workflows.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. FEATURED PROJECTS — ENGINEERING CASE STUDIES
+         ==================================================================== -->
+    <section class="content-section" id="projects">
+      <div class="container">
+        
+        <div class="editorial-section-header">
+          <span class="section-kicker">03 / CASE STUDIES</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Real-world development work, low-level engine experiments, and collaborative platforms.</p>
+          <div class="wood-underline"></div>
+        </div>
+
+        <div class="case-studies-stack">
+          
+          <!-- Project 1: PROJECT NEXUS -->
+          <article class="case-study-item">
+            <div class="case-media-side">
+              <div class="case-media-frame">
+                <img 
+                  src="assets/images/project-nexus-futuristic.jpg" 
+                  alt="PROJECT NEXUS ambitious futuristic open-world sci-fi game concept art" 
+                  class="case-image"
+                  loading="lazy"
+                >
+                <div class="case-media-tag">In Development</div>
               </div>
             </div>
 
-            <div class="lead-body">
-              <p class="lead-description">
-                Serving as <strong>Event Manager</strong> at Setu Club. Actively involved in event planning, logistics management, team coordination, and student engagement for campus gatherings.
+            <div class="case-content-side">
+              <div class="case-meta-row">
+                <span class="case-domain">Game Development &bull; Engine Architecture</span>
+                <span class="case-role">Role: Solo Developer</span>
+              </div>
+
+              <h3 class="case-title">PROJECT NEXUS</h3>
+
+              <p class="case-summary">
+                PROJECT NEXUS is an ambitious futuristic open-world game development project. I am building a custom game engine and developing its foundational systems while exploring rendering, camera controls, scene management, and interactive environments.
               </p>
 
-              <div class="lead-responsibilities-list">
-                <div class="resp-item">
-                  <svg class="mini-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                  </svg>
-                  <span>Event scheduling and venue coordination</span>
-                </div>
-                <div class="resp-item">
-                  <svg class="mini-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                  </svg>
-                  <span>Cross-team communication and participant management</span>
-                </div>
-                <div class="resp-item">
-                  <svg class="mini-check" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                  </svg>
-                  <span>Planning and organizing student community activities</span>
+              <div class="case-tech-block">
+                <span class="tech-block-label">Confirmed Development Stack:</span>
+                <div class="case-tech-tags">
+                  <span class="case-pill">C++20</span>
+                  <span class="case-pill">SDL3</span>
+                  <span class="case-pill">OpenGL</span>
+                  <span class="case-pill">GLM</span>
+                  <span class="case-pill">CMake</span>
+                  <span class="case-pill">Dear ImGui</span>
                 </div>
               </div>
+
+              <div class="case-footer-row">
+                <span class="case-note">Personal engine project focusing on graphics pipeline &amp; scene management.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: LifeOS -->
+          <article class="case-study-item case-study-reverse">
+            <div class="case-media-side">
+              <div class="case-media-frame">
+                <img 
+                  src="assets/images/lifeos-dashboard.png" 
+                  alt="LifeOS genuine productivity intelligence dashboard and habit management interface" 
+                  class="case-image"
+                  loading="lazy"
+                >
+                <div class="case-media-tag tag-live">Live Web Platform</div>
+              </div>
+            </div>
+
+            <div class="case-content-side">
+              <div class="case-meta-row">
+                <span class="case-domain">Productivity &bull; Collaborative Web Application</span>
+                <span class="case-role">Role: Project Manager &amp; Frontend</span>
+              </div>
+
+              <h3 class="case-title">LifeOS</h3>
+
+              <p class="case-summary">
+                LifeOS is a unified personal life-management platform designed to help users organize tasks, goals, habits, projects, and everyday activities through one interface.
+              </p>
+
+              <div class="case-tech-block">
+                <span class="tech-block-label">Key Responsibilities &amp; Contributions:</span>
+                <ul class="case-bullets-list">
+                  <li>Project management and team roadmap coordination.</li>
+                  <li>Frontend architecture and responsive interface development.</li>
+                  <li>Data structure implementation for task and habit organization.</li>
+                  <li>Contributing to overall system usability and workflow design.</li>
+                </ul>
+              </div>
+
+              <div class="case-footer-row">
+                <a href="https://lifeos-by-xoders.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-wood-outline">
+                  <span>Visit Live Platform</span>
+                  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Tilth AI -->
+          <article class="case-study-item">
+            <div class="case-media-side">
+              <div class="case-media-frame case-media-symbolic tilth-symbolic">
+                <div class="symbolic-center">
+                  <div class="symbolic-wood-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="symbolic-icon" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </div>
+                  <span class="symbolic-title">Tilth AI Diagnostics</span>
+                </div>
+                <div class="case-media-tag">Technical Prototype</div>
+              </div>
+            </div>
+
+            <div class="case-content-side">
+              <div class="case-meta-row">
+                <span class="case-domain">AgriTech &bull; AI Solutions</span>
+                <span class="case-role">Role: Backend Developer</span>
+              </div>
+
+              <h3 class="case-title">Tilth AI</h3>
+
+              <p class="case-summary">
+                Tilth AI is an agricultural assistance project designed to support farmers and kitchen gardeners with crop disease information, fertilizer guidance, and suggested solutions.
+              </p>
+
+              <div class="case-tech-block">
+                <span class="tech-block-label">Backend Contributions:</span>
+                <ul class="case-bullets-list">
+                  <li>Backend development for crop recommendation pipelines.</li>
+                  <li>Contributed to technical implementation and diagnostic lookup logic.</li>
+                </ul>
+              </div>
+
+              <div class="case-footer-row">
+                <span class="case-note">Ongoing technical implementation focusing on accessible agricultural support.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Robo Bird Cam -->
+          <article class="case-study-item case-study-reverse">
+            <div class="case-media-side">
+              <div class="case-media-frame case-media-symbolic robobird-symbolic">
+                <div class="symbolic-center">
+                  <div class="symbolic-wood-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="symbolic-icon" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                  </div>
+                  <span class="symbolic-title">Robo Bird Cam Concept</span>
+                </div>
+                <div class="case-media-tag">Research &amp; Prototype</div>
+              </div>
+            </div>
+
+            <div class="case-content-side">
+              <div class="case-meta-row">
+                <span class="case-domain">Research &bull; Public Safety Concept</span>
+                <span class="case-role">Role: Idea Manager</span>
+              </div>
+
+              <h3 class="case-title">Robo Bird Cam</h3>
+
+              <p class="case-summary">
+                Robo Bird Cam is a team project exploring a bird-inspired camera concept intended to monitor urban environments and support emergency response and public safety.
+              </p>
+
+              <div class="case-tech-block">
+                <span class="tech-block-label">Contributions &amp; Ethical Framework:</span>
+                <ul class="case-bullets-list">
+                  <li>Idea development and conceptual system architecture.</li>
+                  <li>Research planning and structural documentation.</li>
+                  <li>Emphasis on responsible monitoring, privacy preservation, and public safety.</li>
+                </ul>
+              </div>
+
+              <div class="case-footer-row">
+                <span class="case-note">Research completed; prototype development currently in progress.</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. COMPETITIVE PROGRAMMING SECTION
+         ==================================================================== -->
+    <section class="content-section section-contrast" id="competitive-programming">
+      <div class="container">
+        
+        <div class="editorial-section-header">
+          <span class="section-kicker">04 / ALGORITHMIC RIGOR</span>
+          <h2 class="section-title">Competitive Programming</h2>
+          <p class="section-subtitle">Consistent problem solving on Codeforces and collegiate ICPC regional participation.</p>
+          <div class="wood-underline"></div>
+        </div>
+
+        <div class="cp-technical-card">
+          
+          <div class="cp-top-meta">
+            <div class="cp-profile-info">
+              <span class="meta-small-label">PLATFORM &amp; HANDLE:</span>
+              <div class="handle-line">
+                <span class="platform-name">Codeforces</span>
+                <span class="slash">/</span>
+                <a href="https://codeforces.com/profile/chaudharysarthak1179" target="_blank" rel="noopener noreferrer" class="handle-link">
+                  chaudharysarthak1179
+                  <svg class="mini-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <a href="https://codeforces.com/profile/chaudharysarthak1179" target="_blank" rel="noopener noreferrer" class="btn btn-wood-outline btn-sm">
+              <span>View Codeforces Profile</span>
+            </a>
+          </div>
+
+          <!-- Verified Statistics Grid -->
+          <div class="cp-stats-row">
+            
+            <div class="stat-cell">
+              <span class="stat-number">150+</span>
+              <span class="stat-label">Problems Solved</span>
+              <span class="stat-note">Self-reported across practice &amp; contests</span>
+            </div>
+
+            <div class="stat-cell">
+              <span class="stat-number">ICPC</span>
+              <span class="stat-label">Regional Participation</span>
+              <span class="stat-note">Represented in a 3-member team</span>
+            </div>
+
+            <div class="stat-cell">
+              <span class="stat-number">2</span>
+              <span class="stat-label">Problems Solved in Regional</span>
+              <span class="stat-note">Under official timed contest conditions</span>
+            </div>
+
+            <div class="stat-cell">
+              <span class="stat-number">~1000</span>
+              <span class="stat-label">Practice Level</span>
+              <span class="stat-note">Actively solving 1000-level algorithm problems</span>
+            </div>
+
+          </div>
+
+          <!-- Active Goal Highlight -->
+          <div class="rating-goal-panel">
+            <div class="goal-wood-accent"></div>
+            <div class="goal-left">
+              <span class="goal-kicker">ACTIVE COMPETITIVE TARGET</span>
+              <div class="goal-display">
+                <span class="goal-rating">1300</span>
+                <span class="goal-title">Codeforces Rating Goal</span>
+              </div>
+              <div class="goal-deadline-tag">Target: End of Semester 2</div>
+            </div>
+
+            <div class="goal-right">
+              <blockquote class="goal-statement">
+                &ldquo;My goal is to achieve a 1300 Codeforces rating by the completion of my second semester.&rdquo;
+              </blockquote>
+              <p class="goal-caption">
+                Practicing systematically across greedy algorithms, binary search, data structures, and mathematical implementations.
+              </p>
             </div>
           </div>
 
@@ -907,144 +673,206 @@
     </section>
 
     <!-- ====================================================================
-         10. CONTACT SECTION
+         7. LEADERSHIP & COMMUNITY SECTION
          ==================================================================== -->
-    <section class="section section-alt" id="contact">
+    <section class="content-section" id="leadership">
       <div class="container">
         
-        <div class="section-header">
-          <span class="section-eyebrow">Connect &amp; Collaborate</span>
-          <h2 class="section-title">Get In Touch</h2>
-          <p class="section-subtitle">
-            Open for software engineering internships, backend development opportunities, hackathons, and technical discussions.
-          </p>
-          <div class="section-divider"></div>
+        <div class="editorial-section-header">
+          <span class="section-kicker">05 / LEADERSHIP &amp; COMMUNITY</span>
+          <h2 class="section-title">Campus &amp; Community Involvement</h2>
+          <p class="section-subtitle">Student organizations, event coordination, and programming community collaboration.</p>
+          <div class="wood-underline"></div>
         </div>
 
-        <div class="contact-grid">
+        <div class="leadership-editorial-grid">
           
-          <!-- Contact Channels Column -->
-          <div class="contact-channels-card">
-            <h3 class="channels-title">Direct Contact Channels</h3>
-            <p class="channels-subtitle">Feel free to reach out directly via email, phone, or professional networks.</p>
+          <!-- Setu Club -->
+          <div class="editorial-card leadership-card featured-lead">
+            <div class="card-wood-stripe"></div>
+            
+            <div class="lead-role-header">
+              <span class="lead-role-pill">Event Manager</span>
+              <span class="lead-club-category">Campus Community</span>
+            </div>
 
-            <div class="channels-list">
+            <h3 class="lead-club-name">Setu Club</h3>
+
+            <p class="lead-description">
+              Serving as <strong>Event Manager</strong> at Setu Club. Actively responsible for planning, organizing, and executing student events, managing logistics, and coordinating cross-team activities.
+            </p>
+
+            <div class="lead-checklist">
+              <div class="check-row">
+                <span class="check-bullet">&bull;</span>
+                <span>Event planning, scheduling, and logistical execution.</span>
+              </div>
+              <div class="check-row">
+                <span class="check-bullet">&bull;</span>
+                <span>Team coordination and participant communication.</span>
+              </div>
+              <div class="check-row">
+                <span class="check-bullet">&bull;</span>
+                <span>Organizing campus gatherings and student community activities.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Algonuts Club -->
+          <div class="editorial-card leadership-card">
+            <div class="lead-role-header">
+              <span class="lead-role-pill pill-subtle">Club Member</span>
+              <span class="lead-club-category">Algorithms &amp; Contests</span>
+            </div>
+
+            <h3 class="lead-club-name">Algonuts Club</h3>
+
+            <p class="lead-description">
+              Active member of Algonuts Club, participating in competitive programming practice sessions, code reviews, and algorithmic workshop discussions.
+            </p>
+
+            <div class="lead-aspiration-box">
+              <span class="aspiration-kicker">FUTURE ASPIRATION:</span>
+              <p class="aspiration-statement">
+                Currently learning, practicing, and contributing through active club involvement with the ambition to step forward and become <strong>Club Head</strong> in the future.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. CONTACT SECTION
+         ==================================================================== -->
+    <section class="content-section section-contrast" id="contact">
+      <div class="container">
+        
+        <div class="editorial-section-header">
+          <span class="section-kicker">06 / GET IN TOUCH</span>
+          <h2 class="section-title">Connect &amp; Collaborate</h2>
+          <p class="section-subtitle">Open for software engineering internships, backend development opportunities, and technical projects.</p>
+          <div class="wood-underline"></div>
+        </div>
+
+        <div class="contact-editorial-grid">
+          
+          <!-- Direct Channels -->
+          <div class="editorial-card contact-info-card">
+            <h3 class="contact-card-title">Direct Contact Information</h3>
+            <p class="contact-card-intro">Reach out directly via email, phone, or professional networks.</p>
+
+            <div class="channel-items-stack">
               
               <!-- Personal Email -->
-              <a href="mailto:chaudharysarthak1179@gmail.com" class="channel-link-item">
-                <div class="channel-icon-wrap">
+              <a href="mailto:chaudharysarthak1179@gmail.com" class="channel-item">
+                <div class="channel-icon-circle">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="channel-svg" aria-hidden="true">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
                   </svg>
                 </div>
-                <div class="channel-info">
-                  <span class="channel-label">Personal Email</span>
-                  <span class="channel-value">chaudharysarthak1179@gmail.com</span>
+                <div class="channel-text">
+                  <span class="channel-label">PERSONAL EMAIL</span>
+                  <span class="channel-val">chaudharysarthak1179@gmail.com</span>
                 </div>
               </a>
 
               <!-- College Email -->
-              <a href="mailto:e26b07f0584@adypu.edu.in" class="channel-link-item">
-                <div class="channel-icon-wrap">
+              <a href="mailto:e26b07f0584@adypu.edu.in" class="channel-item">
+                <div class="channel-icon-circle">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="channel-svg" aria-hidden="true">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
                     <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
                   </svg>
                 </div>
-                <div class="channel-info">
-                  <span class="channel-label">College Email</span>
-                  <span class="channel-value">e26b07f0584@adypu.edu.in</span>
+                <div class="channel-text">
+                  <span class="channel-label">COLLEGE EMAIL</span>
+                  <span class="channel-val">e26b07f0584@adypu.edu.in</span>
                 </div>
               </a>
 
               <!-- Phone -->
-              <a href="tel:7016621904" class="channel-link-item">
-                <div class="channel-icon-wrap">
+              <a href="tel:7016621904" class="channel-item">
+                <div class="channel-icon-circle">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="channel-svg" aria-hidden="true">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                   </svg>
                 </div>
-                <div class="channel-info">
-                  <span class="channel-label">Telephone</span>
-                  <span class="channel-value">+91 7016621904</span>
+                <div class="channel-text">
+                  <span class="channel-label">PHONE NUMBER</span>
+                  <span class="channel-val">+91 7016621904</span>
                 </div>
               </a>
 
               <!-- Location -->
-              <div class="channel-link-item non-clickable">
-                <div class="channel-icon-wrap">
+              <div class="channel-item non-interactive">
+                <div class="channel-icon-circle">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="channel-svg" aria-hidden="true">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
                 </div>
-                <div class="channel-info">
-                  <span class="channel-label">Location</span>
-                  <span class="channel-value">Pune, Maharashtra, India</span>
+                <div class="channel-text">
+                  <span class="channel-label">CAMPUS BASE</span>
+                  <span class="channel-val">Pune, Maharashtra, India</span>
                 </div>
               </div>
 
             </div>
 
-            <!-- External Profiles Strip -->
-            <div class="social-channels-strip">
-              <span class="strip-label">Connect Online:</span>
+            <!-- Profile Links Strip -->
+            <div class="contact-profiles-strip">
+              <span class="strip-label">DIRECT PROFILES:</span>
               <div class="strip-links">
-                <a href="https://github.com/Sarthak1179" target="_blank" rel="noopener noreferrer" class="strip-pill">
-                  GitHub &rarr;
-                </a>
-                <a href="https://www.linkedin.com/in/sarthak-chaudhary-8185a4423/" target="_blank" rel="noopener noreferrer" class="strip-pill">
-                  LinkedIn &rarr;
-                </a>
-                <a href="https://codeforces.com/profile/chaudharysarthak1179" target="_blank" rel="noopener noreferrer" class="strip-pill">
-                  Codeforces &rarr;
-                </a>
+                <a href="https://github.com/Sarthak1179" target="_blank" rel="noopener noreferrer" class="strip-link">GitHub &rarr;</a>
+                <a href="https://www.linkedin.com/in/sarthak-chaudhary-8185a4423/" target="_blank" rel="noopener noreferrer" class="strip-link">LinkedIn &rarr;</a>
+                <a href="https://codeforces.com/profile/chaudharysarthak1179" target="_blank" rel="noopener noreferrer" class="strip-link">Codeforces &rarr;</a>
               </div>
             </div>
           </div>
 
-          <!-- Direct Dispatch Form (Generates real mailto draft — no fake submission) -->
-          <div class="contact-form-card">
-            <h3 class="form-title">Send a Direct Message</h3>
-            <p class="form-desc">
-              Fill out this form to open a pre-formatted message in your email client addressed directly to <strong>chaudharysarthak1179@gmail.com</strong>.
+          <!-- Direct Client Mail Form -->
+          <div class="editorial-card contact-form-card">
+            <h3 class="contact-card-title">Send a Direct Message</h3>
+            <p class="contact-card-intro">
+              This form opens a pre-composed draft in your default email client addressed directly to <strong>chaudharysarthak1179@gmail.com</strong>.
             </p>
 
-            <form id="contact-form" class="direct-contact-form">
-              <div class="form-group">
-                <label for="contact-name" class="form-label">Your Name</label>
-                <input type="text" id="contact-name" name="name" class="form-input" placeholder="e.g. Alex Johnson" required>
+            <form id="contact-form" class="editorial-form">
+              <div class="form-field">
+                <label for="contact-name" class="field-label">Your Name</label>
+                <input type="text" id="contact-name" name="name" class="field-input" placeholder="e.g. Alex Johnson" required>
               </div>
 
-              <div class="form-group">
-                <label for="contact-email" class="form-label">Your Email</label>
-                <input type="email" id="contact-email" name="email" class="form-input" placeholder="e.g. alex@company.com" required>
+              <div class="form-field">
+                <label for="contact-email" class="field-label">Your Email</label>
+                <input type="email" id="contact-email" name="email" class="field-input" placeholder="e.g. alex@company.com" required>
               </div>
 
-              <div class="form-group">
-                <label for="contact-subject" class="form-label">Subject</label>
-                <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="e.g. Software Engineering Internship Inquiry" required>
+              <div class="form-field">
+                <label for="contact-subject" class="field-label">Subject</label>
+                <input type="text" id="contact-subject" name="subject" class="field-input" placeholder="e.g. Internship Inquiry / Engineering Collaboration" required>
               </div>
 
-              <div class="form-group">
-                <label for="contact-message" class="form-label">Message</label>
-                <textarea id="contact-message" name="message" class="form-textarea" rows="4" placeholder="Write your message here..." required></textarea>
+              <div class="form-field">
+                <label for="contact-message" class="field-label">Message</label>
+                <textarea id="contact-message" name="message" class="field-textarea" rows="4" placeholder="Detail your project or query..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-block">
-                <span>Compose &amp; Send Message</span>
-                <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              <button type="submit" class="btn btn-wood-primary btn-block">
+                <span>Dispatch Email Message</span>
+                <svg class="btn-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
                 </svg>
               </button>
 
-              <p class="form-guarantee-note">
-                <svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-                <span>Direct client dispatch. No fake mock submissions or server delays.</span>
-              </p>
+              <div class="genuine-mail-note">
+                <span class="note-dot"></span>
+                <span>Authentic email client dispatch. Zero simulated success banners.</span>
+              </div>
             </form>
           </div>
 
@@ -1056,26 +884,28 @@
   </main>
 
   <!-- ====================================================================
-       11. FOOTER
+       9. SITE FOOTER
        ==================================================================== -->
   <footer class="site-footer">
     <div class="container footer-content">
       
-      <div class="footer-brand-side">
-        <span class="footer-brand-name">Sarthak Chaudhary</span>
+      <div class="footer-left">
+        <div class="footer-brand">
+          <span class="brand-badge-wood">SC</span>
+          <span class="brand-text">Sarthak Chaudhary</span>
+        </div>
         <p class="footer-tagline">
-          First-Year Computer Science &amp; Engineering (AI/ML) Student at Newton School of Technology.
+          First-Year Computer Science &amp; Engineering (AI/ML) Undergraduate at Newton School of Technology.
         </p>
       </div>
 
-      <div class="footer-nav-side">
-        <ul class="footer-links">
+      <div class="footer-right">
+        <ul class="footer-jump-links">
+          <li><a href="#hero">Home</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#competitive-programming">Codeforces</a></li>
-          <li><a href="#achievements-goals">Goals</a></li>
+          <li><a href="#competitive-programming">Competitive Programming</a></li>
           <li><a href="#leadership">Leadership</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -1083,20 +913,32 @@
 
     </div>
 
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p class="copyright-text">&copy; 2026 Sarthak Chaudhary. All rights reserved.</p>
-        <a href="#hero" class="back-to-top" title="Back to top">
-          <span>Back to Top</span>
-          <svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polyline points="18 15 12 9 6 15"></polyline>
-          </svg>
-        </a>
+    <div class="footer-bottom-bar">
+      <div class="container footer-bar-inner">
+        <span class="copyright-notice">&copy; 2026 Sarthak Chaudhary. All rights reserved.</span>
+        
+        <div class="footer-actions-group">
+          <button id="replay-intro-btn" class="btn-replay-intro" type="button" title="Replay Opening Sequence">
+            <svg class="replay-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            <span>Replay Opening</span>
+          </button>
+          <a href="#hero" class="back-to-top-link">Back to top &uarr;</a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Vanilla JavaScript for Interactivity -->
+  <!-- Three.js (Local Bundle with CDN Fallback) -->
+  <script src="assets/js/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- Main JavaScript with Cinematic 3D Opening Sequence -->
   <script src="script.js"></script>
 </body>
 </html>
