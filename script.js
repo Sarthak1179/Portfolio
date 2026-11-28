@@ -1306,4 +1306,661 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.href = `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`;
     });
   }
+
+  // --------------------------------------------------------------------------
+  // 8. OPEN SOURCE CONTRIBUTIONS: POPUP ARCHIVE (10 TASKS) & TASK DETAIL VIEW
+  // --------------------------------------------------------------------------
+  const OSS_TASK_META = {
+    task_1: {
+      category: 'prompts',
+      shortLesson: 'Lesson 04',
+      shortStatus: 'Fork Branch',
+      summary: 'Deterministic prompt template renderer enforcing strict variable schemas, instruction/data delimiter boundaries, and literal curly-brace preservation.'
+    },
+    task_2: {
+      category: 'agents',
+      shortLesson: 'Lesson 17',
+      shortStatus: 'PR Ready',
+      summary: 'Defensive agent tool dispatcher enforcing an explicit allowlist, strict JSON numeric typing, structured error envelopes, and pipeline failure halting.'
+    },
+    task_3: {
+      category: 'prompts',
+      shortLesson: 'Lesson 16',
+      shortStatus: 'Fork Branch',
+      summary: 'Transparency governance evaluator cross-checking a rule engine against an independent boolean oracle to classify Open Source vs. Open Weights LLMs.'
+    },
+    task_4: {
+      category: 'state',
+      shortLesson: 'Lesson 06',
+      shortStatus: 'PR Ready',
+      summary: 'Five-stage text generation pipeline recording step-by-step state snapshots and formally verifying four invariants linking state to final output.'
+    },
+    task_5: {
+      category: 'agents',
+      shortLesson: 'Lesson 17',
+      shortStatus: 'Fork Branch',
+      summary: 'Protocol-decoupled tool dispatcher placing external backends behind a callable interface with swappable local/faulty adapters and documented mock boundaries.'
+    },
+    task_6: {
+      category: 'retrieval',
+      shortLesson: 'Lesson 20',
+      shortStatus: 'Fork Branch',
+      summary: 'Source-attributed lexical retrieval fixture proving 100% behavioral parity between a monolithic baseline and a refactored scorer-composed architecture.'
+    },
+    task_7: {
+      category: 'state',
+      shortLesson: 'Lesson 07',
+      shortStatus: 'Fork Branch',
+      summary: 'Client-side streaming chat-view state machine guaranteeing stable message identity, partial-text preservation on drop, and terminal chunk rejection.'
+    },
+    task_8: {
+      category: 'retrieval',
+      shortLesson: 'Lesson 08',
+      shortStatus: 'Fork Branch',
+      summary: 'Deterministic ranked search engine with insertion-order-invariant tie-breaking, minimum-score filtering, diagnostic validation, and sequential error recovery.'
+    },
+    task_9: {
+      category: 'prompts',
+      shortLesson: 'Lesson 21',
+      shortStatus: 'Fork Branch',
+      summary: 'Resource-gated LLM admission selector evaluating RAM and context budgets with diagnostic deficit codes and a 3-host trade-off experiment.'
+    },
+    task_10: {
+      category: 'state',
+      shortLesson: 'Lesson 12',
+      shortStatus: 'Fork Branch',
+      summary: 'Encapsulated AI UX chat-view state machine paired with three executable engineering assessment checks for prediction, root-cause diagnosis, and boundary policy.'
+    }
+  };
+
+  // Verified technical details for all 10 tasks (sourced directly from repo files)
+  const OSS_TASK_DETAILS = {
+    task_1: {
+      taskNumber: 'TASK 01',
+      labId: 'R40-T021',
+      lesson: 'Lesson 04 — Prompt Engineering Fundamentals',
+      status: 'Fork-Branch Contribution',
+      title: 'Prompt Template Escaping & Safe Variable Rendering',
+      problem: 'Naive Python string interpolation (str.format()) crashes or triggers unintended formatting when dynamic user data contains curly braces (such as math set notation {x | x > 0} or {student_id}), risks recursive placeholder expansion, and fails to catch missing or unknown keys before prompts reach an LLM.',
+      objective: 'Build a deterministic, dependency-free prompt template renderer that validates declared input schemas, separates system directives from user context via explicit delimiters, and preserves literal curly braces in user inputs.',
+      implementation: 'validate_variables() enforces exact key equality against DECLARED_VARIABLES ({"name", "topic"}), rejecting missing or unknown keys with ValueError and non-string values with TypeError. render_prompt() constructs DEFAULT_TEMPLATE with ### INSTRUCTION and ### CONTEXT (USER DATA) sections and runs a single-pass re.sub(r"\\{([a-zA-Z0-9_]+)\\}", replacer, template) substitution so user-supplied braces are never re-parsed.',
+      technologies: ['Python 3.9+', 'argparse', 'json', 're', 'unittest', 'subprocess CLI testing'],
+      concepts: [
+        'validate_variables() — strict schema key parity & type verification',
+        'render_prompt() — single-pass regex placeholder substitution',
+        'Instruction/data delimiter separation (### INSTRUCTION vs. ### CONTEXT (USER DATA))',
+        'Non-recursive expansion invariant (value "{topic}" is not re-expanded to topic value)'
+      ],
+      contribution: 'Authored the applied lab README, 137-line standard-library implementation, 14 unit and CLI subprocess tests, verification report (work/R40-T021/results.md), and lesson README extension on branch student/e26b07f0584/R40-T021.',
+      files: [
+        '04-prompt-engineering-fundamentals/applied-labs/r40-t021/example.py (137 lines)',
+        '04-prompt-engineering-fundamentals/applied-labs/r40-t021/test_example.py (14 tests)',
+        '04-prompt-engineering-fundamentals/applied-labs/r40-t021/README.md',
+        '04-prompt-engineering-fundamentals/README.md (+27 lines)'
+      ],
+      challenges: 'Challenge: Preserving literal curly braces and placeholder-like strings inside user values without breaking standard placeholders. Solution: Replaced two-pass/format interpolation with single-pass regex token lookup, and documented explicitly that syntactic escaping alone does not prevent semantic prompt injection.',
+      branch: 'student/e26b07f0584/R40-T021',
+      commit: '6f65798',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T021',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_2: {
+      taskNumber: 'TASK 02',
+      labId: 'R40-T022',
+      lesson: 'Lesson 17 — AI Agents',
+      status: 'Fork Branch • PR Ready',
+      title: 'Typed Tool Dispatch & Boundary Validation',
+      problem: 'Probabilistic LLM tool calls can request unauthorized tools outside the agent runtime allowlist, emit malformed argument types (Python bool subclassing int, stringified numbers like "2", or non-finite floats NaN/Inf), or keep executing downstream tools after an upstream call fails.',
+      objective: 'Implement a defensive local tool-dispatch contract fixture with an explicit allowlist, strict JSON numeric validation, uniform error envelopes, and immediate pipeline halting on failure.',
+      implementation: 'ToolDispatcher validates tool names against TOOL_REGISTRY (add and multiply), checks parameter presence and strict numeric finiteness via validate_numeric_argument(), wraps failures in DispatchError / UnknownToolError / ValidationError JSON envelopes, and halts sequential execution in dispatch_pipeline() so aborted calls never invoke subsequent tools.',
+      technologies: ['Python 3.9+', 'argparse', 'json', 'math', 'unittest', 'GitHub PR workflow'],
+      concepts: [
+        'ToolDispatcher & TOOL_REGISTRY — explicit allowlist enforcement',
+        'validate_numeric_argument() — strict int/float check excluding bool, str, NaN, and Inf',
+        'DispatchError.to_envelope() — uniform machine-readable success/error JSON schema',
+        'dispatch_pipeline() — fail-fast execution halting & failure isolation'
+      ],
+      contribution: 'Implemented the 486-line dispatcher, 29 automated unit and CLI tests, automated check runner (run_checks.py), Lesson 17 README extension, and PR checklist artifact (work/R40-T022/pull_request.md) targeting S-AI-Projects.',
+      files: [
+        '17-ai-agents/applied-labs/r40-t022/example.py (486 lines)',
+        '17-ai-agents/applied-labs/r40-t022/test_example.py (29 tests)',
+        'work/R40-T022/run_checks.py & work/R40-T022/results.md',
+        'work/R40-T022/pull_request.md (5 commits on branch)'
+      ],
+      challenges: 'Challenge: In Python, isinstance(True, int) evaluates to True, which silently coerces JSON booleans into numeric 1/0. Solution: Explicitly rejected isinstance(value, bool), strings, and math.isnan/math.isinf before numeric dispatch.',
+      branch: 'student/e26b07f0584/R40-T022',
+      commit: '3d6be19',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T022',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_3: {
+      taskNumber: 'TASK 03',
+      labId: 'R40-T023',
+      lesson: 'Lesson 16 — Open Source Models',
+      status: 'Fork-Branch Contribution',
+      title: 'Open Source Model Classification & Dual-Approach Comparison',
+      problem: 'Distinguishing traditional OSI-aligned open-source LLMs (such as AllenAI OLMo) from open-weights models that withhold training datasets or metrics (such as Llama 2 or Mistral) and unverified candidates requires consistent governance rules without silent logic drift.',
+      objective: 'Model Lesson 16 openness criteria as a deterministic decision framework and cross-check two independent evaluation implementations against a canonical decision table.',
+      implementation: 'Evaluates six disclosure flags (REQUIRED_CRITERIA_KEYS) through Approach 1 (evaluate_model_direct, emitting rich criteria breakdowns and lesson-grounded rationales) and Approach 2 (evaluate_model_independent, a minimal boolean baseline oracle). check_decision_table() enforces parity across both approaches and supports --tamper-test to raise DecisionMismatchError on mutated expectations.',
+      technologies: ['Python 3.9+', 'enum', 'copy', 'argparse', 'json', 'unittest'],
+      concepts: [
+        'evaluate_model_direct() vs. evaluate_model_independent() — dual-oracle cross-checking',
+        'Decision Enum (OPEN_SOURCE, OPEN_WEIGHTS, UNDETERMINED, PROPRIETARY)',
+        'check_decision_table() — rationale keyword validation & tamper detection',
+        'Boundary classification between full OSI openness and open-weights releases'
+      ],
+      contribution: 'Designed the dual-approach classification engine (455 lines), 3 canonical scenarios (Normal, Boundary, Missing Info), 23 unit tests, check runner, and Lesson 16 README documentation.',
+      files: [
+        '16-open-source-models/applied-labs/r40-t023/example.py (455 lines)',
+        '16-open-source-models/applied-labs/r40-t023/test_example.py (23 tests)',
+        'work/R40-T023/run_checks.py & work/R40-T023/results.md',
+        '16-open-source-models/README.md (+76 lines)'
+      ],
+      challenges: 'Challenge: Preventing silent rule divergence between classification logic and educational rationale text. Solution: Paired a verbose rule engine with an independent boolean oracle and automated keyword/tamper checks in check_decision_table().',
+      branch: 'student/e26b07f0584/R40-T023',
+      commit: 'a3a8658',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T023',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_4: {
+      taskNumber: 'TASK 04',
+      labId: 'R40-T024',
+      lesson: 'Lesson 06 — Building Text Generation Applications',
+      status: 'Fork Branch • PR Ready',
+      title: 'Text Generation Pipeline State Tracing & Invariant Verification',
+      problem: 'Multi-step LLM text generation workflows fail silently when reasoning models receive unsupported sampling controls (temperature), token budgets overflow during secondary context chaining, or excluded allergens leak across pipeline stages.',
+      objective: 'Trace immutable intermediate state after every discrete pipeline step and verify formal mathematical invariants linking intermediate states to the final output.',
+      implementation: 'run_text_generation_pipeline() executes a 5-stage state machine (STEP_1_VALIDATION_AND_CONFIG through STEP_5_FINAL_ASSEMBLY), recording IntermediateState snapshots into state_trace. verify_all_invariants() checks Token Conservation (step sum == total <= budget), Allergen Exclusion, Context Chaining Lineage (shopping list disjoint from pantry), and Terminal State Monotonicity (halting Step 1 skips Steps 2–5 with 0 tokens).',
+      technologies: ['Python 3.9+', 'enum', 'datetime', 'copy', 'json', 'unittest'],
+      concepts: [
+        'IntermediateState & PipelineOutput — step-by-step execution trace modeling',
+        'Reasoning (gpt-5-mini) vs. Sampling (Llama-3.3-70B-Instruct) parameter governance',
+        'verify_token_conservation_invariant() & token headroom saturation (MIN_CHAINING_HEADROOM)',
+        'verify_allergen_exclusion_invariant(), chaining lineage & terminal monotonicity'
+      ],
+      contribution: 'Authored the 1,072-line state-tracing pipeline and invariant suite, 28 passing unit tests, automated check runner, Lesson 06 README integration, and PR checklist in work/R40-T024/pull_request.md.',
+      files: [
+        '06-text-generation-apps/applied-labs/r40-t024/example.py (1,072 lines)',
+        '06-text-generation-apps/applied-labs/r40-t024/test_example.py (28 tests)',
+        'work/R40-T024/run_checks.py & work/R40-T024/results.md',
+        'work/R40-T024/pull_request.md (5 commits on branch)'
+      ],
+      challenges: 'Challenge: Handling tight token quotas at temperature=1.0 without exceeding max_output_tokens during multi-step chaining. Solution: Checked remaining token headroom against MIN_CHAINING_HEADROOM (60 tokens) before Step 4, transitioning cleanly to BOUNDARY_SATURATED while preserving all 4 invariants.',
+      branch: 'student/e26b07f0584/R40-T024',
+      commit: 'aa9e8df',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T024',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_5: {
+      taskNumber: 'TASK 05',
+      labId: 'R40-T025',
+      lesson: 'Lesson 17 — AI Agents',
+      status: 'Fork-Branch Contribution',
+      title: 'Typed Tool Dispatch with Offline Service Adapter & Gap Catalog',
+      problem: 'Coupling agent tool dispatchers directly to remote services causes test flakiness and credential overhead, while undocumented local mocks obscure which real distributed-system behaviors remain unverified.',
+      objective: 'Decouple typed tool dispatch behind a callable service interface with a deterministic offline adapter and explicitly catalog real-service behaviors that the offline mock does not establish.',
+      implementation: 'Defines ArithmeticServiceProtocol (typing.Protocol) and ServiceBackend (ABC), injected into TypedToolDispatcher. Provides DeterministicOfflineAdapter (with call_history tracing), DeliberateWrongResultAdapter, and FaultyServiceAdapter, alongside REAL_SERVICE_GAPS documenting 8 unestablished production categories inspectable via --show-service-gaps.',
+      technologies: ['Python 3.9+', 'abc.ABC', 'typing.Protocol', 'math', 'argparse', 'unittest'],
+      concepts: [
+        'Dependency Inversion via ArithmeticServiceProtocol & ServiceBackend ABC',
+        'Swappable Adapter Pattern (Offline, DeliberateWrong, FaultyService)',
+        'REAL_SERVICE_GAPS — 8-category mock boundary catalog (latency, faults, auth, rate limits, etc.)',
+        'Strict numeric boundary validation & fail-fast pipeline halting'
+      ],
+      contribution: 'Implemented the 730-line protocol-decoupled dispatcher and adapter suite, 31 passing unit and adapter tests, architecture diagram in README, and automated verification suite.',
+      files: [
+        '17-ai-agents/applied-labs/r40-t025/example.py (730 lines)',
+        '17-ai-agents/applied-labs/r40-t025/test_example.py (31 tests)',
+        '17-ai-agents/applied-labs/r40-t025/README.md (268 lines)',
+        'work/R40-T025/run_checks.py & work/R40-T025/results.md'
+      ],
+      challenges: 'Challenge: Testing both dispatcher failure isolation and wrong-result detection without network flakiness. Solution: Built swappable test adapters (FaultyServiceAdapter and DeliberateWrongResultAdapter) behind ServiceBackend and documented all 8 unestablished network/cloud behaviors explicitly.',
+      branch: 'student/e26b07f0584/R40-T025',
+      commit: 'ef891b1',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T025',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_6: {
+      taskNumber: 'TASK 06',
+      labId: 'R40-T026',
+      lesson: 'Lesson 20 — Building with Mistral Models',
+      status: 'Fork-Branch Contribution',
+      title: 'Lexical Retriever with Source Attribution & Equivalence Refactoring',
+      problem: 'Basic RAG chunk injection lacks document provenance IDs, deterministic tie-breaking, zero-overlap filtering (allowing unrelated queries to inject noise), and clean modularity between scoring and retrieval.',
+      objective: 'Implement a correct monolithic lexical retriever baseline, extract scoring into a named responsibility, preserve the identical contract, and prove before/after behavioral equivalence across fixture queries.',
+      implementation: 'Implements BaselineLexicalRetriever, extracts tokenization and set-intersection scoring into WordSetOverlapScorer composed into RefactoredLexicalRetriever, adds format_prompt_citations() ([Source A]), enforces (-score, doc_id) tie-breaking, and proves 100% parity across 10 queries via prove_before_after_equivalence() (raising EquivalenceMismatchError on divergence).',
+      technologies: ['Python 3.9+', 'dataclasses', 're', 'enum', 'json', 'unittest'],
+      concepts: [
+        'WordSetOverlapScorer extraction & composition into RefactoredLexicalRetriever',
+        'prove_before_after_equivalence() — automated behavioral parity proof across 10 queries',
+        'Deterministic tie-breaking (-score, doc_id) & empty result cutoff ("ocean" -> [])',
+        'format_prompt_citations() — source-attributed RAG prompt formatting'
+      ],
+      contribution: 'Created the 590-line baseline/refactored retriever pair, equivalence prover, 30 passing tests, check runner, and Lesson 20 README extension clearly scoping the lab as a lexical test double.',
+      files: [
+        '20-mistral/applied-labs/r40-t026/example.py (590 lines)',
+        '20-mistral/applied-labs/r40-t026/test_example.py (30 tests)',
+        '20-mistral/applied-labs/r40-t026/README.md (227 lines)',
+        'work/R40-T026/run_checks.py & 20-mistral/README.md (+104 lines)'
+      ],
+      challenges: 'Challenge: Refactoring inline tokenization and overlap scoring out of BaselineLexicalRetriever without altering ranking ties or empty-query behavior. Solution: Pre-tokenized documents in RefactoredLexicalRetriever using WordSetOverlapScorer and proved identical ranked outputs across 10 canonical/edge queries.',
+      branch: 'student/e26b07f0584/R40-T026',
+      commit: '0b46883',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T026',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_7: {
+      taskNumber: 'TASK 07',
+      labId: 'R40-T027',
+      lesson: 'Lesson 07 — Building Chat Applications',
+      status: 'Fork-Branch Contribution',
+      title: 'Chat-View State Lifecycle & Streaming Recovery',
+      problem: 'Streaming LLM chat clients must avoid unstable message IDs during incremental rendering, prevent silent erasure of partial tokens when streams fail mid-response, and block late packets from mutating finalized transcripts.',
+      objective: 'Model the client-side chat-view response lifecycle as a deterministic finite state machine enforcing identity stability, error-recovery preservation, and terminal state immutability.',
+      implementation: 'ChatViewStateManager manages ChatResponseView across ResponseState (PENDING -> STREAMING -> COMPLETE | ERROR) with an immutable message_id ("msg-resp-001"), sequential chunk appending, error recovery via fail_response() preserving received text plus [ERROR: <reason>], full transition history logging, and ChunkRejectedError on post-terminal arrivals.',
+      technologies: ['Python 3.9+', 'dataclasses', 'enum', 'argparse', 'json', 'unittest'],
+      concepts: [
+        'ResponseState finite state machine (PENDING, STREAMING, COMPLETE, ERROR)',
+        'ChatViewStateManager.fail_response() — partial text preservation with inline error marker',
+        'ChunkRejectedError & IllegalStateTransitionError — terminal state sealing',
+        'Stable message_id & transition audit history tracking'
+      ],
+      contribution: 'Built the 570-line state machine and CLI scenario runner, 30 passing tests, Lesson 07 README extension, and verification report.',
+      files: [
+        '07-building-chat-applications/applied-labs/r40-t027/example.py (570 lines)',
+        '07-building-chat-applications/applied-labs/r40-t027/test_example.py (30 tests)',
+        '07-building-chat-applications/applied-labs/r40-t027/README.md (245 lines)',
+        'work/R40-T027/run_checks.py & 07-building-chat-applications/README.md (+82 lines)'
+      ],
+      challenges: 'Challenge: Formatting in-place error markers cleanly without double-spacing or losing partial chunks when a stream drops mid-sentence. Solution: Preserved response.content verbatim and conditionally inserted a separator before [ERROR: <reason>] only when the buffer lacked trailing whitespace.',
+      branch: 'student/e26b07f0584/R40-T027',
+      commit: '1865853',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T027',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_8: {
+      taskNumber: 'TASK 08',
+      labId: 'R40-T028',
+      lesson: 'Lesson 08 — Building Search Applications',
+      status: 'Fork-Branch Contribution',
+      title: 'Ranked Search with Stable Ties, Validation & Failure Recovery',
+      problem: 'Search pipelines can emit non-deterministic tie orderings when corpus insertion order varies, include irrelevant zero-score documents, or suffer state corruption after invalid queries or malformed corpus payloads.',
+      objective: 'Implement a ranked search engine with source provenance, insertion-order-invariant tie-breaking, minimum-score filtering, structured error diagnostics, and clean recovery on subsequent valid inputs.',
+      implementation: 'RankedSearchEngine validates corpus entries (MissingDataError, CorpusValidationError), queries (InvalidQueryError carrying reason and suggested_recovery), and thresholds (InvalidThresholdError), filters candidates below min_score (0.1), sorts deterministically by (-score, doc_id), and demonstrates intact state in run_recovery_scenario().',
+      technologies: ['Python 3.9+', 'dataclasses', 're', 'argparse', 'json', 'unittest'],
+      concepts: [
+        'RankedSearchEngine — token-overlap scoring with (-score, doc_id) tie-breaking',
+        'Insertion-order invariance verified on inverted corpus order [doc-02, doc-01, doc-03]',
+        'Diagnostic exception taxonomy (InvalidQueryError with reason & suggested_recovery)',
+        'Sequential failure-to-recovery verification preserving engine state'
+      ],
+      contribution: 'Engineered the 732-line search engine and diagnostic exception hierarchy, 39 passing unit tests, 4 canonical scenario runners, and Lesson 08 documentation.',
+      files: [
+        '08-building-search-applications/applied-labs/r40-t028/example.py (732 lines)',
+        '08-building-search-applications/applied-labs/r40-t028/test_example.py (39 tests)',
+        '08-building-search-applications/applied-labs/r40-t028/README.md (339 lines)',
+        'work/R40-T028/run_checks.py & 08-building-search-applications/README.md (+83 lines)'
+      ],
+      challenges: 'Challenge: Guaranteeing identical ranked order regardless of document indexing order while recovering cleanly after malformed input. Solution: Applied deterministic tuple sorting (-score, doc_id), rejected invalid queries before index iteration, and verified state integrity across sequential failure/recovery runs.',
+      branch: 'student/e26b07f0584/R40-T028',
+      commit: 'a9f7da2',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T028',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_9: {
+      taskNumber: 'TASK 09',
+      labId: 'R40-T029',
+      lesson: 'Lesson 21 — Building With Meta Family Models',
+      status: 'Fork-Branch Contribution',
+      title: 'Model-Manifest Selection & Resource Constraint Evaluation',
+      problem: 'Selecting open-weights models across edge, cloud, and workstation hosts requires satisfying both host RAM ceilings and workload context-window requirements while explaining why ineligible candidates were filtered out.',
+      objective: 'Build a deterministic manifest-selection engine with structured exclusion diagnostics and run a controlled evaluation experiment comparing three host configurations without claiming real-world hardware throughput.',
+      implementation: 'ManifestSelector evaluates ModelManifestEntry records against ResourceBudget (min_ram_gb <= budget_ram_gb and max_context_tokens >= requested_context_tokens), emitting ExclusionReasonCode (RAM_EXCEEDS_BUDGET, INSUFFICIENT_CONTEXT, DUAL_RESOURCE_DEFICIT) and slack/headroom metrics. run_evaluation_experiment() compares Edge (6 GB/1024), Cloud (8 GB/4096), and Workstation (16 GB/1024) profiles.',
+      technologies: ['Python 3.9+', 'dataclasses', 'enum', 'time.perf_counter_ns', 'json', 'unittest'],
+      concepts: [
+        'ManifestSelector & ResourceBudget — dual-constraint admission satisfaction',
+        'ExclusionReasonCode — numeric RAM deficit & context shortfall diagnostics',
+        '3-configuration trade-off experiment (admission rate, RAM slack, context headroom, bottleneck)',
+        'Boundary equality & step-off testing (4.0 GB admitted vs. 3.9 GB excluded)'
+      ],
+      contribution: 'Created the 887-line selector and evaluation experiment, 27 passing unit tests, detailed trade-off analysis, Lesson 21 README extension, and synthetic-fixture scope disclosures.',
+      files: [
+        '21-meta/applied-labs/r40-t029/example.py (887 lines)',
+        '21-meta/applied-labs/r40-t029/test_example.py (27 tests)',
+        '21-meta/applied-labs/r40-t029/README.md (353 lines)',
+        'work/R40-T029/run_checks.py & 21-meta/README.md (+92 lines)'
+      ],
+      challenges: 'Challenge: Distinguishing single-constraint bottlenecks from simultaneous RAM and context deficits across diverse host tiers. Solution: Classified exclusions explicitly into RAM_EXCEEDS_BUDGET, INSUFFICIENT_CONTEXT, and DUAL_RESOURCE_DEFICIT, surfacing exact numeric slack/headroom per candidate.',
+      branch: 'student/e26b07f0584/R40-T029',
+      commit: 'bb08d58',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T029',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    },
+    task_10: {
+      taskNumber: 'TASK 10',
+      labId: 'R40-T030',
+      lesson: 'Lesson 12 — Designing UX for AI Applications',
+      status: 'Fork-Branch Contribution',
+      title: 'AI UX Chat-View State Lifecycle & Scenario Assessment',
+      problem: 'Designing reliable AI chat UX requires both strict client state encapsulation and verifiable architectural judgment regarding mid-stream failures, late-packet root causes, and boundary policies.',
+      objective: 'Implement an encapsulated chat-view state manager with immutable state snapshots alongside three executable applied questions validating output prediction, failure diagnosis, and boundary policy selection.',
+      implementation: 'ChatViewStateManager encapsulates state behind read-only properties and immutable ChatViewMessage snapshots (get_snapshot()), enforcing MessageState transitions and fail-fast ChunkRejectedError / InvalidStateTransitionError. Embeds AppliedQuestion objects verified by verify_question_1() (predict stream drop), verify_question_2() (diagnose late chunk), and verify_question_3() (explicit rejection vs. silent discard).',
+      technologies: ['Python 3.9+', 'dataclasses', 'enum', 'argparse', 'json', 'unittest'],
+      concepts: [
+        'Encapsulated ChatViewStateManager with immutable ChatViewMessage snapshots',
+        'Fail-fast boundary policy (POLICY_EXPLICIT_REJECTION vs. silent discard)',
+        'Executable engineering assessment (predict_an_output, diagnose_a_failure, choose_boundary_policy)',
+        'Canonical decision table & tamper verification (--tamper)'
+      ],
+      contribution: 'Authored the 834-line encapsulated state machine and assessment framework, 41 passing unit tests (the largest test suite across all 10 tasks), CLI question runner, and Lesson 12 README integration.',
+      files: [
+        '12-designing-ux-for-ai-applications/applied-labs/r40-t030/example.py (834 lines)',
+        '12-designing-ux-for-ai-applications/applied-labs/r40-t030/test_example.py (41 tests)',
+        '12-designing-ux-for-ai-applications/applied-labs/r40-t030/README.md (334 lines)',
+        'work/R40-T030/run_checks.py & 12-designing-ux-for-ai-applications/README.md (+89 lines)'
+      ],
+      challenges: 'Challenge: Preventing external callers from mutating internal buffer state while making assessment scenarios independently executable via CLI. Solution: Encapsulated internal attributes with read-only @property accessors, returned frozen-like ChatViewMessage snapshots, and wired --question 1/2/3 and --questions CLI verifiers.',
+      branch: 'student/e26b07f0584/R40-T030',
+      commit: '9a2aec3',
+      repoUrl: 'https://github.com/Sarthak1179/generative-ai-for-beginners/tree/student/e26b07f0584/R40-T030',
+      baseRepoUrl: 'https://github.com/S-AI-Projects/generative-ai-for-beginners'
+    }
+  };
+
+  const ossOpenTasksBtn = document.getElementById('oss-open-tasks-btn');
+  const ossModalBackdrop = document.getElementById('oss-task-modal');
+  const ossModalDialog = ossModalBackdrop ? ossModalBackdrop.querySelector('.oss-modal-dialog') : null;
+  const ossModalBadges = document.getElementById('oss-modal-badges');
+  const ossModalTitle = document.getElementById('oss-modal-title');
+  const ossModalBody = document.getElementById('oss-modal-body');
+  const ossModalRepoLink = document.getElementById('oss-modal-repo-link');
+  const ossModalRepoLinkLabel = ossModalRepoLink ? ossModalRepoLink.querySelector('span') : null;
+  const ossModalBackBtn = document.getElementById('oss-modal-back-btn');
+  const ossModalBackBottom = document.getElementById('oss-modal-back-bottom');
+  const ossModalCloseTop = document.getElementById('oss-modal-close-top');
+  const ossModalCloseBottom = document.getElementById('oss-modal-close-bottom');
+
+  let activeFilter = 'all';
+  let overviewScrollTop = 0;
+
+  const escapeHtml = (str) => String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const renderOverviewList = () => {
+    if (!ossModalBadges || !ossModalTitle || !ossModalBody || !ossModalRepoLink) return;
+
+    if (ossModalBackBtn) ossModalBackBtn.hidden = true;
+    if (ossModalBackBottom) ossModalBackBottom.hidden = true;
+
+    ossModalBadges.innerHTML = `
+      <span class="oss-task-num">10 LABS</span>
+      <span class="oss-lab-id">R40-T021 &ndash; R40-T030</span>
+      <span class="oss-scope-pill oss-pill-pr">292 Unit Tests</span>
+    `;
+    ossModalTitle.textContent = 'Open Source Applied Labs (Tasks 1–10)';
+    ossModalRepoLink.href = 'https://github.com/Sarthak1179/generative-ai-for-beginners';
+    if (ossModalRepoLinkLabel) ossModalRepoLinkLabel.textContent = 'View Fork on GitHub';
+
+    const taskEntries = Object.entries(OSS_TASK_DETAILS);
+    const cardsHtml = taskEntries.map(([taskId, task]) => {
+      const meta = OSS_TASK_META[taskId] || {};
+      const isPrReady = meta.shortStatus === 'PR Ready';
+      const hiddenClass = (activeFilter === 'all' || meta.category === activeFilter) ? '' : ' is-hidden';
+      return `
+        <article class="oss-task-card${hiddenClass}" data-category="${escapeHtml(meta.category || '')}" data-task-id="${escapeHtml(taskId)}">
+          <div class="oss-card-header">
+            <div class="oss-badge-group">
+              <span class="oss-task-num">${escapeHtml(task.taskNumber)}</span>
+              <span class="oss-lab-id">${escapeHtml(task.labId)}</span>
+              <span class="oss-lesson-tag">${escapeHtml(meta.shortLesson || '')}</span>
+            </div>
+            <span class="oss-scope-pill${isPrReady ? ' oss-pill-pr' : ''}">${escapeHtml(meta.shortStatus || task.status)}</span>
+          </div>
+          <h4 class="oss-task-title">${escapeHtml(task.title)}</h4>
+          <p class="oss-task-desc">${escapeHtml(meta.summary || '')}</p>
+          <div class="oss-card-tech">
+            ${task.technologies.slice(0, 4).map(t => `<span class="case-pill">${escapeHtml(t)}</span>`).join('')}
+          </div>
+          <div class="oss-card-actions">
+            <button type="button" class="btn-task-details" data-task-id="${escapeHtml(taskId)}">
+              <span>VIEW DETAILS</span>
+              <span class="oss-btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    const visibleCount = taskEntries.filter(([taskId]) => {
+      const meta = OSS_TASK_META[taskId] || {};
+      return activeFilter === 'all' || meta.category === activeFilter;
+    }).length;
+
+    ossModalBody.innerHTML = `
+      <div class="oss-controls-row">
+        <div class="oss-filter-bar" role="group" aria-label="Filter tasks by engineering area">
+          <button type="button" class="oss-filter-btn${activeFilter === 'all' ? ' active' : ''}" data-filter="all" aria-pressed="${activeFilter === 'all'}">All Labs (10)</button>
+          <button type="button" class="oss-filter-btn${activeFilter === 'agents' ? ' active' : ''}" data-filter="agents" aria-pressed="${activeFilter === 'agents'}">Agents &amp; Tooling (2)</button>
+          <button type="button" class="oss-filter-btn${activeFilter === 'state' ? ' active' : ''}" data-filter="state" aria-pressed="${activeFilter === 'state'}">State &amp; AI UX (3)</button>
+          <button type="button" class="oss-filter-btn${activeFilter === 'retrieval' ? ' active' : ''}" data-filter="retrieval" aria-pressed="${activeFilter === 'retrieval'}">RAG &amp; Search (2)</button>
+          <button type="button" class="oss-filter-btn${activeFilter === 'prompts' ? ' active' : ''}" data-filter="prompts" aria-pressed="${activeFilter === 'prompts'}">Prompts &amp; Governance (3)</button>
+        </div>
+        <span class="oss-filter-count" id="oss-modal-visible-count">Showing ${visibleCount} of 10 tasks</span>
+      </div>
+      <div class="oss-tasks-grid" id="oss-modal-tasks-grid">
+        ${cardsHtml}
+      </div>
+    `;
+
+    const modalFilterBtns = ossModalBody.querySelectorAll('.oss-filter-btn');
+    const modalCards = ossModalBody.querySelectorAll('.oss-task-card');
+    const modalCountEl = document.getElementById('oss-modal-visible-count');
+
+    modalFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        modalFilterBtns.forEach(b => {
+          const isSelected = b === btn;
+          b.classList.toggle('active', isSelected);
+          b.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        });
+        let visible = 0;
+        modalCards.forEach(card => {
+          const match = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+          card.classList.toggle('is-hidden', !match);
+          if (match) visible += 1;
+        });
+        if (modalCountEl) {
+          modalCountEl.textContent = `Showing ${visible} of 10 tasks`;
+        }
+      });
+    });
+
+    ossModalBody.querySelectorAll('.btn-task-details').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const taskId = btn.getAttribute('data-task-id');
+        if (taskId) {
+          overviewScrollTop = ossModalBody.scrollTop;
+          renderSingleTaskView(taskId);
+        }
+      });
+    });
+
+    ossModalBody.scrollTop = overviewScrollTop;
+  };
+
+  const renderSingleTaskView = (taskId) => {
+    const task = OSS_TASK_DETAILS[taskId];
+    if (!task || !ossModalBadges || !ossModalTitle || !ossModalBody || !ossModalRepoLink) return;
+
+    if (ossModalBackBtn) ossModalBackBtn.hidden = false;
+    if (ossModalBackBottom) ossModalBackBottom.hidden = false;
+
+    ossModalBadges.innerHTML = `
+      <span class="oss-task-num">${escapeHtml(task.taskNumber)}</span>
+      <span class="oss-lab-id">${escapeHtml(task.labId)}</span>
+      <span class="oss-lesson-tag">${escapeHtml(task.lesson)}</span>
+      <span class="oss-scope-pill oss-pill-pr">${escapeHtml(task.status)}</span>
+    `;
+    ossModalTitle.textContent = task.title;
+    ossModalRepoLink.href = task.repoUrl;
+    if (ossModalRepoLinkLabel) ossModalRepoLinkLabel.textContent = 'View Branch on GitHub';
+
+    ossModalBody.innerHTML = `
+      <div class="oss-modal-grid-2">
+        <section class="oss-modal-section">
+          <h4 class="oss-modal-section-title">01 / Problem Statement</h4>
+          <p class="oss-modal-text">${escapeHtml(task.problem)}</p>
+        </section>
+        <section class="oss-modal-section">
+          <h4 class="oss-modal-section-title">02 / Objective</h4>
+          <p class="oss-modal-text">${escapeHtml(task.objective)}</p>
+        </section>
+      </div>
+
+      <section class="oss-modal-section">
+        <h4 class="oss-modal-section-title">03 / Detailed Implementation</h4>
+        <p class="oss-modal-text">${escapeHtml(task.implementation)}</p>
+      </section>
+
+      <section class="oss-modal-section oss-modal-section-accent">
+        <h4 class="oss-modal-section-title">04 / My Actual Contribution</h4>
+        <p class="oss-modal-text">${escapeHtml(task.contribution)}</p>
+      </section>
+
+      <div class="oss-modal-grid-2">
+        <section class="oss-modal-section">
+          <h4 class="oss-modal-section-title">05 / Important Functions &amp; Concepts</h4>
+          <ul class="oss-modal-list">
+            ${task.concepts.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+          </ul>
+        </section>
+        <section class="oss-modal-section">
+          <h4 class="oss-modal-section-title">06 / Relevant Source Files</h4>
+          <ul class="oss-modal-list">
+            ${task.files.map(file => `<li><code>${escapeHtml(file)}</code></li>`).join('')}
+          </ul>
+        </section>
+      </div>
+
+      <section class="oss-modal-section">
+        <h4 class="oss-modal-section-title">07 / Challenges &amp; Solutions (Verified from Code &amp; Docs)</h4>
+        <p class="oss-modal-text">${escapeHtml(task.challenges)}</p>
+      </section>
+
+      <div class="oss-modal-grid-2">
+        <section class="oss-modal-section">
+          <h4 class="oss-modal-section-title">08 / Technologies &amp; Languages Used</h4>
+          <div class="oss-modal-pills">
+            ${task.technologies.map(tech => `<span class="case-pill">${escapeHtml(tech)}</span>`).join('')}
+          </div>
+        </section>
+        <section class="oss-modal-section">
+          <h4 class="oss-modal-section-title">09 / Verified Git &amp; Repository Evidence</h4>
+          <div class="oss-modal-repo-meta">
+            <span><strong>Branch:</strong> <code>${escapeHtml(task.branch)}</code> (Commit <code>${escapeHtml(task.commit)}</code>)</span>
+            <span><strong>Personal Fork Branch:</strong> <a href="${escapeHtml(task.repoUrl)}" target="_blank" rel="noopener noreferrer" class="oss-modal-inline-link">${escapeHtml(task.repoUrl)}</a></span>
+            <span><strong>Target PR Base:</strong> <a href="${escapeHtml(task.baseRepoUrl)}" target="_blank" rel="noopener noreferrer" class="oss-modal-inline-link">${escapeHtml(task.baseRepoUrl)}</a></span>
+          </div>
+        </section>
+      </div>
+    `;
+
+    ossModalBody.scrollTop = 0;
+    if (ossModalBackBtn) ossModalBackBtn.focus();
+  };
+
+  const openArchiveModal = () => {
+    if (!ossModalBackdrop || !ossModalDialog) return;
+
+    overviewScrollTop = 0;
+    activeFilter = 'all';
+    renderOverviewList();
+
+    ossModalBackdrop.hidden = false;
+    ossModalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+
+    requestAnimationFrame(() => {
+      ossModalBackdrop.classList.add('is-open');
+      ossModalDialog.focus();
+    });
+  };
+
+  const closeArchiveModal = () => {
+    if (!ossModalBackdrop || ossModalBackdrop.hidden) return;
+
+    ossModalBackdrop.classList.remove('is-open');
+    ossModalBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+
+    const finishClose = () => {
+      if (!ossModalBackdrop.classList.contains('is-open')) {
+        ossModalBackdrop.hidden = true;
+        if (ossOpenTasksBtn && typeof ossOpenTasksBtn.focus === 'function') {
+          ossOpenTasksBtn.focus();
+        }
+      }
+    };
+
+    if (prefersReducedMotion) {
+      finishClose();
+    } else {
+      window.setTimeout(finishClose, 220);
+    }
+  };
+
+  if (ossOpenTasksBtn && ossModalBackdrop) {
+    ossOpenTasksBtn.addEventListener('click', openArchiveModal);
+
+    if (ossModalBackBtn) {
+      ossModalBackBtn.addEventListener('click', renderOverviewList);
+    }
+    if (ossModalBackBottom) {
+      ossModalBackBottom.addEventListener('click', renderOverviewList);
+    }
+    if (ossModalCloseTop) {
+      ossModalCloseTop.addEventListener('click', closeArchiveModal);
+    }
+    if (ossModalCloseBottom) {
+      ossModalCloseBottom.addEventListener('click', closeArchiveModal);
+    }
+
+    ossModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === ossModalBackdrop) {
+        closeArchiveModal();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (ossModalBackdrop.hidden) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeArchiveModal();
+        return;
+      }
+
+      if (e.key === 'Tab' && ossModalDialog) {
+        const focusable = ossModalDialog.querySelectorAll(
+          'button:not([disabled]):not([hidden]), a[href]:not([hidden]), [tabindex]:not([tabindex="-1"])'
+        );
+        const visibleFocusable = Array.from(focusable).filter(el => el.offsetParent !== null);
+        if (visibleFocusable.length === 0) return;
+        const firstEl = visibleFocusable[0];
+        const lastEl = visibleFocusable[visibleFocusable.length - 1];
+        if (e.shiftKey && document.activeElement === firstEl) {
+          e.preventDefault();
+          lastEl.focus();
+        } else if (!e.shiftKey && document.activeElement === lastEl) {
+          e.preventDefault();
+          firstEl.focus();
+        }
+      }
+    });
+  }
 });

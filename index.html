@@ -69,6 +69,7 @@
           <li><a href="#about" class="nav-item-link">About</a></li>
           <li><a href="#skills" class="nav-item-link">Skills</a></li>
           <li><a href="#projects" class="nav-item-link">Projects</a></li>
+          <li><a href="#open-source" class="nav-item-link">Open Source</a></li>
           <li><a href="#competitive-programming" class="nav-item-link">Competitive Programming</a></li>
           <li><a href="#leadership" class="nav-item-link">Leadership</a></li>
           <li><a href="#contact" class="nav-item-link">Contact</a></li>
@@ -95,6 +96,7 @@
         <li><a href="#about" class="mobile-nav-link">About &amp; Education</a></li>
         <li><a href="#skills" class="mobile-nav-link">Technical Skills</a></li>
         <li><a href="#projects" class="mobile-nav-link">Featured Projects</a></li>
+        <li><a href="#open-source" class="mobile-nav-link">Open Source Contributions</a></li>
         <li><a href="#competitive-programming" class="mobile-nav-link">Competitive Programming</a></li>
         <li><a href="#leadership" class="mobile-nav-link">Leadership &amp; Community</a></li>
         <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
@@ -582,13 +584,173 @@
     </section>
 
     <!-- ====================================================================
-         6. COMPETITIVE PROGRAMMING SECTION
+         6. OPEN SOURCE CONTRIBUTIONS SECTION
          ==================================================================== -->
-    <section class="content-section section-contrast" id="competitive-programming">
+    <section class="content-section section-contrast" id="open-source">
+      <div class="container">
+
+        <div class="editorial-section-header">
+          <span class="section-kicker">04 / OPEN SOURCE &amp; APPLIED LABS</span>
+          <h2 class="section-title">OPEN SOURCE CONTRIBUTIONS</h2>
+          <p class="section-subtitle">
+            Ten deterministic, test-verified Python applied labs extending Microsoft&rsquo;s <em>Generative AI for Beginners</em> curriculum on a personal fork targeting the S&amp;AI program repository.
+          </p>
+          <div class="wood-underline"></div>
+        </div>
+
+        <!-- A. Contribution Overview -->
+        <div class="oss-overview-panel">
+          <div class="oss-overview-stripe"></div>
+
+          <div class="oss-overview-top">
+            <div class="oss-overview-narrative">
+              <div class="oss-repo-kicker">
+                <span class="oss-status-dot"></span>
+                <span>FORK-BRANCH LAB CONTRIBUTIONS &bull; R40-T021 TO R40-T030</span>
+              </div>
+              <h3 class="oss-overview-title">Collaborative AI Engineering &amp; Curriculum Extensions</h3>
+              <p class="oss-overview-desc">
+                Across ten structured engineering tasks, I designed, implemented, and tested self-contained Python reference labs extending nine lessons of <strong>generative-ai-for-beginners</strong>. Every lab focuses on production-grade reliability invariants&mdash;strict schema boundaries, failure isolation, state-machine tracing, equivalence refactoring, and deterministic verification&mdash;without relying on paid APIs or opaque mocks.
+              </p>
+
+              <div class="oss-scope-notice" role="note">
+                <span class="oss-scope-label">VERIFIED PROVENANCE:</span>
+                <span>
+                  All 10 labs were authored and committed on dedicated feature branches (<code>student/e26b07f0584/R40-T021</code>&ndash;<code>R40-T030</code>) in my personal GitHub fork targeting <code>S-AI-Projects/generative-ai-for-beginners</code> (a downstream fork of <code>microsoft/generative-ai-for-beginners</code>). They are curriculum PR deliverables prepared on fork branches rather than upstream merges into Microsoft&rsquo;s main repository.
+                </span>
+              </div>
+            </div>
+
+            <div class="oss-stats-grid" aria-label="Verified Contribution Metrics">
+              <div class="oss-stat-card">
+                <span class="oss-stat-value">10</span>
+                <span class="oss-stat-label">Applied Labs Built</span>
+                <span class="oss-stat-note">R40-T021 through R40-T030</span>
+              </div>
+              <div class="oss-stat-card">
+                <span class="oss-stat-value">292</span>
+                <span class="oss-stat-label">Automated Unit Tests</span>
+                <span class="oss-stat-note">Verified across 10 unittest suites</span>
+              </div>
+              <div class="oss-stat-card">
+                <span class="oss-stat-value">9</span>
+                <span class="oss-stat-label">Curriculum Lessons</span>
+                <span class="oss-stat-note">Lessons 04, 06&ndash;08, 12, 16, 17, 20, 21</span>
+              </div>
+              <div class="oss-stat-card">
+                <span class="oss-stat-value">0</span>
+                <span class="oss-stat-label">Upstream Merges Claimed</span>
+                <span class="oss-stat-note">10 pushed fork branches; PRs target S&amp;AI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="oss-overview-meta">
+            <div class="oss-tech-summary">
+              <span class="oss-meta-label">CORE TECHNOLOGIES &amp; ENGINEERING DISCIPLINES:</span>
+              <div class="oss-tech-pills">
+                <span class="case-pill">Python 3.9+</span>
+                <span class="case-pill">unittest &amp; CLI Subprocess Testing</span>
+                <span class="case-pill">dataclasses &amp; typing.Protocol</span>
+                <span class="case-pill">Finite State Machines</span>
+                <span class="case-pill">Schema &amp; Boundary Validation</span>
+                <span class="case-pill">Formal Invariant Checking</span>
+                <span class="case-pill">Equivalence Refactoring</span>
+                <span class="case-pill">Git Branch &amp; PR Workflows</span>
+              </div>
+            </div>
+
+            <div class="oss-repo-links">
+              <a href="https://github.com/Sarthak1179/generative-ai-for-beginners" target="_blank" rel="noopener noreferrer" class="btn btn-wood-outline btn-sm">
+                <span>Personal Fork (Sarthak1179)</span>
+                <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <a href="https://github.com/S-AI-Projects/generative-ai-for-beginners" target="_blank" rel="noopener noreferrer" class="btn btn-metal-secondary btn-sm">
+                <span>Target Base (S-AI-Projects)</span>
+                <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <a href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank" rel="noopener noreferrer" class="btn btn-metal-secondary btn-sm">
+                <span>Upstream Curriculum</span>
+              </a>
+            </div>
+
+            <div class="oss-cta-bar">
+              <div class="oss-cta-copy">
+                <span class="oss-cta-kicker">INTERACTIVE TASK ARCHIVE</span>
+                <p class="oss-cta-note">Inspect all 10 applied labs (<code>R40-T021</code>&ndash;<code>R40-T030</code>), their implementations, verified test suites, and source files.</p>
+              </div>
+              <button type="button" class="btn-oss-main" id="oss-open-tasks-btn" aria-haspopup="dialog" aria-controls="oss-task-modal">
+                <span>VIEW TASK DETAILS</span>
+                <span class="oss-btn-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. Open Source Tasks & Detail Modal -->
+        <div class="oss-modal-backdrop" id="oss-task-modal" hidden aria-hidden="true">
+          <div class="oss-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="oss-modal-title" tabindex="-1">
+            <div class="oss-modal-top-stripe"></div>
+
+            <header class="oss-modal-header">
+              <div class="oss-modal-heading-group">
+                <div class="oss-modal-nav-row">
+                  <button type="button" class="btn-oss-back" id="oss-modal-back-btn" hidden>
+                    <span class="oss-back-arrow" aria-hidden="true">&larr;</span>
+                    <span>Back to All 10 Tasks</span>
+                  </button>
+                  <div class="oss-modal-badges" id="oss-modal-badges"></div>
+                </div>
+                <h3 class="oss-modal-title" id="oss-modal-title">Open Source Applied Labs (Tasks 1&ndash;10)</h3>
+              </div>
+              <button type="button" class="oss-modal-close-btn" id="oss-modal-close-top" aria-label="Close open source task details">
+                <span class="oss-close-x" aria-hidden="true">&times;</span>
+                <span class="oss-close-esc">ESC</span>
+              </button>
+            </header>
+
+            <div class="oss-modal-body" id="oss-modal-body"></div>
+
+            <footer class="oss-modal-footer">
+              <div class="oss-modal-footer-left">
+                <button type="button" class="btn btn-metal-secondary btn-sm" id="oss-modal-back-bottom" hidden>
+                  <span>&larr; Back to Task List</span>
+                </button>
+                <a href="https://github.com/Sarthak1179/generative-ai-for-beginners" target="_blank" rel="noopener noreferrer" class="btn btn-wood-outline btn-sm" id="oss-modal-repo-link">
+                  <span>View Fork on GitHub</span>
+                  <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+              <button type="button" class="btn btn-wood-primary btn-sm" id="oss-modal-close-bottom">
+                <span>Close</span>
+              </button>
+            </footer>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. COMPETITIVE PROGRAMMING SECTION
+         ==================================================================== -->
+    <section class="content-section" id="competitive-programming">
       <div class="container">
         
         <div class="editorial-section-header">
-          <span class="section-kicker">04 / ALGORITHMIC RIGOR</span>
+          <span class="section-kicker">05 / ALGORITHMIC RIGOR</span>
           <h2 class="section-title">Competitive Programming</h2>
           <p class="section-subtitle">Consistent problem solving on Codeforces and collegiate ICPC regional participation.</p>
           <div class="wood-underline"></div>
@@ -673,13 +835,13 @@
     </section>
 
     <!-- ====================================================================
-         7. LEADERSHIP & COMMUNITY SECTION
+         8. LEADERSHIP & COMMUNITY SECTION
          ==================================================================== -->
-    <section class="content-section" id="leadership">
+    <section class="content-section section-contrast" id="leadership">
       <div class="container">
         
         <div class="editorial-section-header">
-          <span class="section-kicker">05 / LEADERSHIP &amp; COMMUNITY</span>
+          <span class="section-kicker">06 / LEADERSHIP &amp; COMMUNITY</span>
           <h2 class="section-title">Campus &amp; Community Involvement</h2>
           <p class="section-subtitle">Student organizations, event coordination, and programming community collaboration.</p>
           <div class="wood-underline"></div>
@@ -745,13 +907,13 @@
     </section>
 
     <!-- ====================================================================
-         8. CONTACT SECTION
+         9. CONTACT SECTION
          ==================================================================== -->
-    <section class="content-section section-contrast" id="contact">
+    <section class="content-section" id="contact">
       <div class="container">
         
         <div class="editorial-section-header">
-          <span class="section-kicker">06 / GET IN TOUCH</span>
+          <span class="section-kicker">07 / GET IN TOUCH</span>
           <h2 class="section-title">Connect &amp; Collaborate</h2>
           <p class="section-subtitle">Open for software engineering internships, backend development opportunities, and technical projects.</p>
           <div class="wood-underline"></div>
@@ -905,6 +1067,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#open-source">Open Source</a></li>
           <li><a href="#competitive-programming">Competitive Programming</a></li>
           <li><a href="#leadership">Leadership</a></li>
           <li><a href="#contact">Contact</a></li>
