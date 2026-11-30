@@ -396,11 +396,11 @@ ul, ol {
 .nav-items-list {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 .nav-item-link {
-  font-size: 0.9rem;
+  font-size: 0.83rem;
   font-weight: 500;
   color: var(--text-secondary);
   padding: 6px 0;
@@ -2122,6 +2122,316 @@ body.modal-open {
 }
 
 /* --------------------------------------------------------------------------
+   9C. CERTIFICATES SECTION & PDF VIEWER MODAL
+   -------------------------------------------------------------------------- */
+.cert-showcase-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(22, 16, 20, 0.94) 0%, rgba(11, 10, 14, 0.97) 100%);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(74, 16, 34, 0.22);
+  overflow: hidden;
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.cert-showcase-card:hover {
+  border-color: rgba(212, 175, 55, 0.52);
+  box-shadow: 0 22px 50px rgba(74, 16, 34, 0.3), 0 0 22px rgba(181, 18, 50, 0.14);
+}
+
+.cert-top-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-crimson) 55%, var(--color-wine) 100%);
+}
+
+.cert-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cert-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cert-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cert-date-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-gold-champagne);
+  background: rgba(8, 8, 9, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.cert-title {
+  font-family: var(--font-headings);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.cert-desc {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 860px;
+}
+
+.cert-desc strong {
+  color: var(--text-white);
+}
+
+.cert-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cert-meta-item {
+  background: rgba(8, 8, 9, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--color-crimson);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cert-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.cert-meta-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-white);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.cert-meta-value code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--color-gold-champagne);
+  background: rgba(74, 16, 34, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.cert-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cert-modal-dialog {
+  max-width: 1040px;
+  height: min(90vh, 880px);
+}
+
+.cert-modal-viewer-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 24px;
+  gap: 10px;
+  background: #070609;
+}
+
+.cert-pdf-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 360px;
+  height: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: var(--radius-sm);
+  background: #121016;
+}
+
+.cert-viewer-fallback {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   9D. ACHIEVEMENTS SECTION
+   -------------------------------------------------------------------------- */
+.ach-showcase-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(22, 16, 20, 0.94) 0%, rgba(11, 10, 14, 0.97) 100%);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 28px rgba(74, 16, 34, 0.22);
+  overflow: hidden;
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.ach-showcase-card:hover {
+  border-color: rgba(212, 175, 55, 0.52);
+  box-shadow: 0 22px 50px rgba(74, 16, 34, 0.3), 0 0 22px rgba(181, 18, 50, 0.14);
+}
+
+.ach-top-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-crimson) 0%, var(--color-gold) 55%, var(--color-wine) 100%);
+}
+
+.ach-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ach-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ach-title {
+  font-family: var(--font-headings);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-white);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.ach-narrative {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+.ach-narrative strong {
+  color: var(--text-white);
+}
+
+.ach-details-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.ach-highlights-box,
+.ach-meta-panel {
+  background: rgba(8, 8, 9, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ach-highlights-box {
+  border-left: 3px solid var(--color-crimson);
+}
+
+.ach-meta-panel {
+  border-left: 3px solid var(--color-gold);
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ach-box-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-gold-champagne);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.ach-meta-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ach-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+.ach-meta-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ach-meta-key {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ach-meta-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-white);
+  text-align: right;
+}
+
+.ach-cert-link {
+  width: 100%;
+  justify-content: center;
+}
+
+.ach-cert-link:hover .oss-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
    10. COMPETITIVE PROGRAMMING SECTION
    -------------------------------------------------------------------------- */
 .cp-technical-card {
@@ -2755,9 +3065,15 @@ body.modal-open {
   .oss-tasks-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 768px) {
+  .cert-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ach-details-grid {
+    grid-template-columns: 1fr;
+  }
+
   .nav-links-menu,
   .nav-side-cta .btn-outline-nav {
     display: none;
@@ -2766,6 +3082,9 @@ body.modal-open {
   .mobile-toggle {
     display: flex;
   }
+}
+
+@media (max-width: 768px) {
 
   .content-section {
     padding: 64px 0;
@@ -2842,6 +3161,32 @@ body.modal-open {
   .oss-modal-footer-left .btn,
   .oss-modal-footer .btn {
     width: 100%;
+  }
+
+  .cert-showcase-card,
+  .ach-showcase-card {
+    padding: 22px;
+  }
+
+  .cert-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-actions-row .btn,
+  .cert-actions-row .btn-oss-main {
+    width: 100%;
+  }
+
+  .cert-modal-dialog {
+    height: 92vh;
+  }
+
+  .cert-modal-viewer-wrap {
+    padding: 12px 14px;
+  }
+
+  .cert-pdf-frame {
+    min-height: 260px;
   }
 
   .oss-stats-grid {

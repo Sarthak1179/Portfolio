@@ -1963,4 +1963,102 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // --------------------------------------------------------------------------
+  // 9. CERTIFICATES: EMBEDDED PDF VIEWER MODAL
+  // --------------------------------------------------------------------------
+  const openCertModalBtn = document.getElementById('open-cert-modal-btn');
+  const certModalBackdrop = document.getElementById('cert-pdf-modal');
+  const certModalDialog = certModalBackdrop ? certModalBackdrop.querySelector('.oss-modal-dialog') : null;
+  const certPdfFrame = document.getElementById('cert-pdf-frame');
+  const certModalCloseTop = document.getElementById('cert-modal-close-top');
+  const certModalCloseBottom = document.getElementById('cert-modal-close-bottom');
+
+  const openCertModal = () => {
+    if (!certModalBackdrop || !certModalDialog) return;
+
+    const pdfSrc = openCertModalBtn?.getAttribute('data-pdf-src') || 'hactober_certiicate.pdf';
+    if (certPdfFrame) {
+      certPdfFrame.setAttribute('src', `${pdfSrc}#view=FitH`);
+    }
+
+    certModalBackdrop.hidden = false;
+    certModalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+
+    requestAnimationFrame(() => {
+      certModalBackdrop.classList.add('is-open');
+      certModalDialog.focus();
+    });
+  };
+
+  const closeCertModal = () => {
+    if (!certModalBackdrop || certModalBackdrop.hidden) return;
+
+    certModalBackdrop.classList.remove('is-open');
+    certModalBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+
+    const finishCertClose = () => {
+      if (!certModalBackdrop.classList.contains('is-open')) {
+        certModalBackdrop.hidden = true;
+        if (certPdfFrame) {
+          certPdfFrame.setAttribute('src', 'about:blank');
+        }
+        if (openCertModalBtn && typeof openCertModalBtn.focus === 'function') {
+          openCertModalBtn.focus();
+        }
+      }
+    };
+
+    if (prefersReducedMotion) {
+      finishCertClose();
+    } else {
+      window.setTimeout(finishCertClose, 220);
+    }
+  };
+
+  if (openCertModalBtn && certModalBackdrop) {
+    openCertModalBtn.addEventListener('click', openCertModal);
+
+    if (certModalCloseTop) {
+      certModalCloseTop.addEventListener('click', closeCertModal);
+    }
+    if (certModalCloseBottom) {
+      certModalCloseBottom.addEventListener('click', closeCertModal);
+    }
+
+    certModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === certModalBackdrop) {
+        closeCertModal();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (certModalBackdrop.hidden) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCertModal();
+        return;
+      }
+
+      if (e.key === 'Tab' && certModalDialog) {
+        const focusable = certModalDialog.querySelectorAll(
+          'button:not([disabled]):not([hidden]), a[href]:not([hidden]), iframe, [tabindex]:not([tabindex="-1"])'
+        );
+        const visibleFocusable = Array.from(focusable).filter(el => el.offsetParent !== null);
+        if (visibleFocusable.length === 0) return;
+        const firstEl = visibleFocusable[0];
+        const lastEl = visibleFocusable[visibleFocusable.length - 1];
+        if (e.shiftKey && document.activeElement === firstEl) {
+          e.preventDefault();
+          lastEl.focus();
+        } else if (!e.shiftKey && document.activeElement === lastEl) {
+          e.preventDefault();
+          firstEl.focus();
+        }
+      }
+    });
+  }
 });
